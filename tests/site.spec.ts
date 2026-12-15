@@ -99,7 +99,7 @@ test("inquiry", async ({ page }) => {
   await page.fill("[name=email]", "bad");
   await submit.click();
   await expect(page.locator("#feedback")).toContainText("email");
-  await page.fill("[name=email]", "test@example.org");
+  await page.fill("[name=email]", "first.last&tag@example.org");
   await page.fill("textarea", "Hello");
   await submit.click();
   await expect(submit).toBeDisabled();

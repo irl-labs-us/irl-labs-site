@@ -17,12 +17,12 @@ export const limits = {
   website: 0,
 };
 export type Inquiry = Record<keyof typeof limits, string>;
-export function address(s: string) {
+export function address(s: unknown): s is string {
   return (
-    !!s &&
+    typeof s === "string" &&
     s.length <= 254 &&
     !/[\r\n]/.test(s) &&
-    /^[a-z0-9_+%'-]+(?:\.[a-z0-9_+%'-]+)*@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/i.test(
+    /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/i.test(
       s,
     )
   );

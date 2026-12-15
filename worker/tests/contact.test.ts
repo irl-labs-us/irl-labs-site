@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import worker from "../src/index";
-import { valid } from "../src/schema";
+import { address, valid } from "../src/schema";
 const origin = "https://irllabs.studio";
 const data = {
   name: "Test",
@@ -44,6 +44,11 @@ function send(body = data, source = origin, method = "POST", config = env) {
 test("schema rejects header injection, invalid fields and relay attempts", () => {
   for (const patch of [
     { email: "bad" },
+    { email: "first..last@example.org" },
+    { email: ".first@example.org" },
+    { email: "first.@example.org" },
+    { email: "first@-example.org" },
+    { email: `${"a".repeat(243)}@example.org` },
     { email: "a@b.org\r\nBcc:test@example.com" },
     { name: " " },
     { org: "x".repeat(151) },
@@ -117,4 +122,23 @@ test("delivery must succeed and recipient stays fixed", async (t) => {
   assert.equal(mail?.to, env.CONTACT_RECIPIENT);
   assert.equal(mail?.from, env.CONTACT_FROM);
   assert.equal(mail?.replyTo, data.email);
+});
+
+test("visitor and recipient accept email punctuation", async (t) => {
+  t.mock.method(globalThis, "fetch", async () => Response.json(verified));
+  for (const email of [
+    "jane!doe@example.org",
+    "first.last&tag@example.org",
+    "a+b@example.org",
+  ]) {
+    assert.ok(address(email));
+    assert.ok(valid({ ...data, email }));
+    const result = await send({ ...data, email }, origin, "POST", {
+      ...env,
+      CONTACT_RECIPIENT: email,
+    });
+    assert.equal(result.status, 202);
+    assert.equal(mail?.to, email);
+    assert.equal(mail?.replyTo, email);
+  }
 });

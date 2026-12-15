@@ -10,21 +10,21 @@
 ## 2. Verified locally
 - [x] Clean npm ci in both projects, strict checks, Biome lint, static build and preview, Wrangler dry run, YAML parsing. Missing release variables blocked the build. Static output scan passed.
 - [x] 4 Worker tests including schema, preflight, wrong origin, oversized input, rate limit, invalid and expired challenge, wrong action and host, unavailable configuration, failed and successful mocked delivery and Reply-To.
-- [x] 11 Chromium tests including 375, 390, 768, 1024, 1280 and 1440 px, reduced motion, anchors, keyboard dialogs, image dimensions, no page overflow, validation, pending, retry and success. Axe reported zero violations on all three pages and the first open dialog. This does not certify WCAG compliance.
+- [x] 12 Playwright tests on local Wrangler including 375, 390, 768, 1024, 1280 and 1440 px, reduced motion, anchors, keyboard dialogs, custom 404, privacy redirect, private file exclusions, image dimensions, no page overflow, validation, pending, retry and success. Axe reported zero violations on all three pages and the first open dialog. This does not certify WCAG compliance.
 - [x] Local Lighthouse mobile homepage scored 100 performance, 100 accessibility, 100 best practices and 100 SEO without active Turnstile. Reports and captures are local under reports/. All five approved product/framework URLs and Cloudflare privacy returned HTTP 200. Recheck destination content before release.
 
 ## 3. Required manual configuration
-- [ ] P0 Confirm Pages availability. The Pages API returned 404 for this repository. No private Cloudflare session was available. Public MX records pointed to Cloudflare. Verify the zone, destination, both forwarding aliases and sending-domain status in the dashboard.
-- [ ] P0 Configure protected environments, account-scoped credentials, verified destination, Turnstile keys, GitHub domain verification, Pages and DNS per README. Keep the publication flag off until authorized.
+- [ ] P0 Check Cloudflare Workers access and apex, www and api availability. No private Cloudflare session was available. Public MX records pointed to Cloudflare. Verify the zone, destination, both forwarding aliases and sending-domain status in the dashboard.
+- [ ] P0 Configure protected environments, account-scoped credentials, verified destination, Turnstile keys, Cloudflare custom domains and redirect rules per README. Keep the publication flag off until authorized.
 
 ## 4. Founder decisions
-- [ ] P0 Confirm Pages usage eligibility with GitHub, review privacy and actual mailbox handling, and approve public release of the source and screenshots. Review product statuses, public staging link and reply commitment.
+- [ ] P0 Review privacy and actual mailbox handling, and approve public release of the source and screenshots. Review product statuses, public staging link and reply commitment.
 - [ ] P0 Review npm audit before release. Four moderate findings remain in Astro, css-select, css-what and svgo after compatible fixes. No high or critical findings. The build uses trusted static markup and assets, no Node server adapter or user-generated templates. Recheck patched versions and rerun validation. Worker install reported zero advisories.
 - [ ] P1 Check real iOS and Android scrolling, zoom, VoiceOver and keyboard navigation. Approve DNS, sender onboarding, merge, both deployments and a single real delivery test separately.
 
 ## 5. Production deployment
 - [ ] Push feature/studio-site after source publication approval, open a PR against main, require green CI, review and merge only when authorized.
-- [ ] Run the Worker workflow on main. Confirm API certificate and preflight. Enable Pages and dispatch Studio per README. Check both DNS names and enforce HTTPS. Preserve all mail settings.
+- [ ] Run the Worker workflow on main. Confirm API certificate and preflight. Enable SITE_DEPLOY_ENABLED and dispatch Studio per README. Verify apex HTTPS before activating the www redirect and proxied record. Confirm all three hostnames. Preserve all mail settings.
 
 ## 6. Post-launch verification
 - [ ] Confirm HTTPS, www redirect, canonical URL, privacy, 404, sitemap, social preview, screenshots and external links. Rerun axe and Lighthouse with live infrastructure.

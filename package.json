@@ -24,6 +24,11 @@
     "build": "astro build",
     "preview": "astro preview",
     "test": "PUBLIC_TURNSTILE_SITE_KEY=local-placeholder PUBLIC_CONTACT_ENDPOINT=https://api.invalid/contact astro build && playwright test",
-    "lint": "biome lint src tests worker/src worker/tests"
+    "lint": "biome lint src tests worker/src worker/tests",
+    "preview:assets": "wrangler dev --local --config wrangler.jsonc --ip 127.0.0.1 --port 4381",
+    "validate:assets": "wrangler deploy --dry-run --config wrangler.jsonc"
+  },
+  "devDependencies": {
+    "wrangler": "4.173.1"
   }
 }

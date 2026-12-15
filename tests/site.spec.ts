@@ -71,7 +71,7 @@ for (const width of [375, 390, 768, 1024, 1280, 1440]) {
     }
   });
 }
-for (const path of ["/", "/privacy/", "/404.html"])
+for (const path of ["/", "/privacy/", "/missing-page/"])
   test(`axe ${path}`, async ({ page }) => {
     await page.goto(path);
     const result = await new AxeBuilder({ page }).analyze();
@@ -120,11 +120,27 @@ test("internal routes, navigation and keyboard zoom dialog", async ({
     "/icon.svg",
     "/robots.txt",
     "/sitemap.xml",
-    "/404.html",
   ]) {
     expect((await page.request.get(href)).ok()).toBe(true);
   }
   await page.locator(".snapshot").first().click();
   const results = await new AxeBuilder({ page }).analyze();
   expect(results.violations.map((v) => v.id)).toEqual([]);
+});
+
+test("Cloudflare static routing", async ({ request }) => {
+  const missing = await request.get("/missing-page/");
+  expect(missing.status()).toBe(404);
+  expect(await missing.text()).toContain("Page not found");
+  const privacy = await request.get("/privacy");
+  expect(privacy.url()).toMatch(/privacy\/$/);
+  expect(await privacy.text()).toContain("Cloudflare hosts");
+  for (const path of [
+    "/worker/src/index.ts",
+    "/.env",
+    "/contact",
+    "/wrangler.jsonc",
+  ]) {
+    expect((await request.get(path)).status()).toBe(404);
+  }
 });

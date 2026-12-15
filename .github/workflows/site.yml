@@ -7,6 +7,7 @@ on:
 permissions:
   contents: read
 env:
+  WRANGLER_SEND_METRICS: 'false'
   ASTRO_TELEMETRY_DISABLED: '1'
 jobs:
   check:
@@ -29,24 +30,32 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm test
       - run: npm run build && node tests/artifact.mjs
-      - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.PAGES_ENABLED == 'true'
-        run: npm run build && node tests/artifact.mjs
+      - run: npm run validate:assets
+  publish:
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.SITE_DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment: site-production
+    concurrency: site-production
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Build release and inspect static files
+        run: npm run build && node tests/artifact.mjs && npm run validate:assets
         env:
           RELEASE: '1'
           PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
           PUBLIC_CONTACT_ENDPOINT: https://api.irllabs.studio/contact
-      - uses: actions/upload-pages-artifact@v4
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.PAGES_ENABLED == 'true'
-        with:
-          path: dist
-  publish:
-    needs: check
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.PAGES_ENABLED == 'true'
-    runs-on: ubuntu-latest
-    environment: github-pages
-    concurrency: pages
-    permissions:
-      pages: write
-      id-token: write
-    steps:
-      - uses: actions/deploy-pages@v4
+      - name: Publish static assets
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          test -n "$CLOUDFLARE_ACCOUNT_ID" && test -n "$CLOUDFLARE_API_TOKEN" || exit 1
+          ./node_modules/.bin/wrangler deploy --config wrangler.jsonc

@@ -28,15 +28,18 @@ jobs:
       - run: npm run check --prefix worker && npm test --prefix worker
       - run: npm run build --prefix worker
       - run: npx playwright install --with-deps chromium
+      - run: npm run validate:assets && node tests/artifact.mjs
       - run: npm test
-      - run: npm run build && node tests/artifact.mjs
-      - run: npm run validate:assets
   publish:
     needs: check
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.SITE_DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     environment: site-production
     concurrency: site-production
+    env:
+      RELEASE: '1'
+      PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
+      PUBLIC_CONTACT_ENDPOINT: https://api.irllabs.studio/contact
     steps:
       - uses: actions/checkout@v6
         with:
@@ -47,11 +50,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Build release and inspect static files
-        run: npm run build && node tests/artifact.mjs && npm run validate:assets
-        env:
-          RELEASE: '1'
-          PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
-          PUBLIC_CONTACT_ENDPOINT: https://api.irllabs.studio/contact
+        run: npm run validate:assets && node tests/artifact.mjs
       - name: Publish static assets
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

@@ -24,7 +24,7 @@
 
 ## 5. Production deployment
 - [ ] Push feature/studio-site after source publication approval, open a PR against main, require green CI, review and merge only when authorized.
-- [ ] Run the Worker workflow on main. Confirm API certificate and preflight. Enable SITE_DEPLOY_ENABLED and dispatch Studio per README. Verify apex HTTPS before activating the www redirect and proxied record. Confirm all three hostnames. Preserve all mail settings.
+- [ ] Run the Worker workflow on main. Confirm API certificate and preflight. Keep GitHub publishing disabled. Review the main version in Cloudflare before approved promotion. Verify apex HTTPS before activating the www redirect and proxied record. Confirm all three hostnames. Preserve all mail settings.
 
 ## 6. Post-launch verification
 - [ ] Confirm HTTPS, www redirect, canonical URL, privacy, 404, sitemap, social preview, screenshots and external links. Rerun axe and Lighthouse with live infrastructure.

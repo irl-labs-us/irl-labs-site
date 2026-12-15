@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.env*
+!.env.example
+.dev.vars*
+.wrangler/
+test-results/
+reports/
+*.log
+.DS_Store
+.generated*

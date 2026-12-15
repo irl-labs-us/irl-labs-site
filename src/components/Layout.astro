@@ -1,0 +1,46 @@
+---
+import "../style.css";
+import { company, email } from "../content";
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+const description = company.intro;
+const image = new URL("/social.png", Astro.site);
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: company.name,
+  legalName: company.legal,
+  url: Astro.site,
+  email,
+  founder: { "@type": "Person", name: "Angela Orthmeyer", jobTitle: "Founder" },
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {url.pathname.includes("404") ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <link rel="canonical" href={url} />
+    )}
+    <link rel="icon" href="/icon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,407 @@
+---
+import { ArrowUpRight, ArrowDown, ArrowRight } from "@lucide/astro";
+import {
+  company,
+  fit,
+  portfolio,
+  framework,
+  services,
+  founder,
+} from "../content";
+import ContactForm from "../components/ContactForm.astro";
+import AppSnapshot from "../components/AppSnapshot.astro";
+import Layout from "../components/Layout.astro";
+const featured = portfolio.slice(0, 2);
+const dev = portfolio[2];
+const aof = framework.project;
+
+const bands = {
+  rolewise: { bg: "bg-sun", link: "hover:bg-ink hover:text-sun" },
+  irl: { bg: "bg-coral", link: "hover:bg-ink hover:text-coral" },
+};
+---
+
+<Layout title="IRL Labs — Product strategy, data and human-centered AI">
+  <a class="sr-only focus:not-sr-only focus:p-4" href="#main">
+    Skip to content
+  </a>
+  <div class="min-h-full bg-chalk font-sans text-ink">
+    <header class="flex items-center justify-between gap-6 px-5 py-5 sm:px-10">
+      <a href="#top" class="wide text-[18px] font-extrabold tracking-tight">
+        IRL LABS
+      </a>
+      <nav class="hidden items-center gap-8 text-[14px] font-medium md:flex">
+        <a href="#method" class="hover:underline">
+          Method
+        </a>
+        <a href="#services" class="hover:underline">
+          Consulting
+        </a>
+        <a href="#work" class="hover:underline">
+          Lab
+        </a>
+        <a href="#contact" class="hover:underline">
+          Investors
+        </a>
+      </nav>
+      <a
+        href="#contact"
+        class="whitespace-nowrap bg-ink px-4 py-2.5 text-[14px] font-semibold text-chalk transition-colors duration-150 ease-out hover:bg-ink-soft"
+      >
+        {company.primaryCta}
+      </a>
+    </header>
+
+    <main id="main">
+      <section id="top" class="px-5 pb-14 pt-10 sm:px-10 md:pt-16">
+        <h1 class="font-extrabold">
+          <span class="block text-[26px] leading-tight tracking-tight sm:text-[36px] lg:text-[44px]">
+            {company.positioningLead}
+          </span>
+          <span class="condensed mt-2 block text-[min(15.38vw,60px)] uppercase leading-[0.86] tracking-[-0.01em] sm:text-[88px] lg:text-[112px]">
+            {company.positioningTail}
+          </span>
+        </h1>
+        <div class="mt-12 grid gap-10 border-t-2 border-ink pt-8 md:grid-cols-12">
+          <div class="md:col-span-6">
+            <p class="text-[19px] leading-relaxed sm:text-[21px]">
+              {company.intro}
+            </p>
+            <p class="mt-4 text-[16px] leading-relaxed text-ink-soft">
+              {company.hybrid}
+            </p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a
+                href="#contact"
+                class="inline-flex items-center gap-2 whitespace-nowrap bg-sun px-6 py-4 text-[16px] font-bold transition-colors duration-150 ease-out hover:bg-ink hover:text-sun"
+              >
+                {company.primaryCta} <ArrowRight size={18} />
+              </a>
+              <a
+                href="#work"
+                class="inline-flex items-center gap-2 whitespace-nowrap border-2 border-ink px-6 py-4 text-[16px] font-bold transition-colors duration-150 ease-out hover:bg-ink hover:text-chalk"
+              >
+                {company.secondaryCta} <ArrowDown size={18} />
+              </a>
+            </div>
+          </div>
+          <div class="md:col-span-5 md:col-start-8">
+            <h2 class="text-[15px] font-semibold">Who we work with</h2>
+            <ul class="mt-3">
+              {fit.map((f) => (
+                <li class="border-b border-ink/20 py-3">
+                  <p class="text-[17px] font-extrabold tracking-tight">
+                    {f.title}
+                  </p>
+                  <p class="mt-1 text-[14.5px] leading-relaxed text-ink-soft">
+                    {f.body}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Method: the framework as the engine */}
+      <section id="method" class="band-dark bg-ink text-chalk">
+        <div class="px-5 py-16 sm:px-10 md:py-24">
+          <div class="grid gap-10 lg:grid-cols-12 [&>*]:min-w-0">
+            <div class="lg:col-span-7">
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-[14px] font-semibold">
+                <span class="border-2 border-chalk px-2 py-0.5">
+                  {aof.status}
+                </span>
+                <span class="opacity-80">
+                  The engine behind all three areas
+                </span>
+              </div>
+              <h2
+                lang="en"
+                class="condensed mt-6 hyphens-auto break-words text-[52px] font-extrabold uppercase leading-[0.88] sm:text-[104px]"
+              >
+                Agentic Organization Framework
+              </h2>
+            </div>
+            <div class="flex flex-col justify-end lg:col-span-5">
+              <p class="text-[19px] leading-relaxed">{framework.summary}</p>
+              <p class="mt-5 border-l-4 border-sun pl-4 text-[15.5px] leading-relaxed text-chalk/85">
+                {framework.aiNote}
+              </p>
+            </div>
+          </div>
+
+          <ol class="mt-14 grid gap-px border-2 border-chalk/80 bg-chalk/80 sm:grid-cols-2 lg:grid-cols-4">
+            {framework.stages.map((s, i) => (
+              <li class="flex flex-col bg-ink p-5 sm:p-6">
+                <span class="wide text-[36px] font-black leading-none text-sun">
+                  {i + 1}
+                </span>
+                <span class="mt-4 text-[20px] font-extrabold leading-tight tracking-tight">
+                  {s.name}
+                </span>
+                <span class="mt-2 text-[14.5px] leading-relaxed text-chalk/75">
+                  {s.body}
+                </span>
+              </li>
+            ))}
+            <li class="flex flex-col bg-sun p-5 text-ink sm:p-6">
+              <span class="text-[14px] font-semibold">{aof.kind}</span>
+              <span class="mt-2 text-[15px] leading-relaxed">
+                {framework.statusNote}
+              </span>
+              <a
+                href={framework.href}
+                target="_blank"
+                rel="noreferrer"
+                class="mt-auto inline-flex items-center gap-1.5 self-start whitespace-nowrap border-2 border-ink px-4 py-2.5 pt-2.5 text-[14px] font-bold transition-colors duration-150 ease-out hover:bg-ink hover:text-sun"
+              >
+                GitHub <ArrowUpRight size={16} />
+              </a>
+            </li>
+          </ol>
+
+          <div class="mt-10 grid gap-10 lg:grid-cols-12 lg:items-center [&>*]:min-w-0">
+            <div class="lg:col-span-6">
+              <AppSnapshot id="aof" />
+            </div>
+            <div class="border-l-4 border-sun pl-5 lg:col-span-5 lg:col-start-8">
+              <p class="text-[14px] font-bold uppercase">
+                Not only for software teams
+              </p>
+              <p class="mt-2 text-[16px] leading-relaxed text-chalk/85">
+                {framework.beyondSoftware}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* How we work with clients */}
+      <section id="services" class="px-5 pt-16 sm:px-10 md:pt-24">
+        <div class="flex flex-wrap items-baseline justify-between gap-4">
+          <h2 class="text-[15px] font-semibold">How we work with clients</h2>
+        </div>
+        <div class="mt-4 grid border-t-2 border-ink md:grid-cols-3">
+          {services.map((s, i) => (
+            <article
+              class={`grid min-w-0 grid-rows-subgrid row-span-4 gap-y-0 border-b-2 border-ink py-8 md:border-b-0 md:px-6 md:first:pl-0 md:last:pr-0 ${i > 0 ? "md:border-l-2" : ""}`}
+            >
+              <h3
+                lang="en"
+                class="condensed hyphens-auto break-words text-[44px] font-extrabold uppercase leading-[0.9] sm:text-[56px] md:text-[min(4vw,56px)]"
+              >
+                {s.name}
+              </h3>
+              <p class="mt-5 text-[17px] leading-relaxed">{s.summary}</p>
+              <div class="mt-6 flex flex-wrap gap-2">
+                {s.typical.map((t) => (
+                  <span class="bg-ink px-2.5 py-1 text-[13px] font-semibold text-chalk">
+                    {t}
+                  </span>
+                ))}
+              </div>
+              <p class="mt-auto pt-6 text-[14px]">
+                <span class="font-semibold">See it → </span>
+                {s.evidence.map((e, j) => (
+                  <Fragment>
+                    {j > 0 && ", "}
+                    <a href={e.href} class="underline underline-offset-4">
+                      {e.label}
+                    </a>
+                  </Fragment>
+                ))}
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Work bands */}
+      <section id="work">
+        <div class="px-5 pb-6 pt-16 sm:px-10">
+          <h2 class="text-[15px] font-semibold">Inside the lab</h2>
+          <div class="grid gap-5 sm:grid-cols-2 mt-5 text-lg leading-relaxed">
+            <p>
+              <span class="block text-sm font-medium mb-2">
+                Product idea · Real-life connection
+              </span>
+              {company.connection}
+            </p>
+            <p>
+              <span class="block text-sm font-medium mb-2">
+                Essay idea · Attention at work
+              </span>
+              {company.attention}
+            </p>
+          </div>
+        </div>
+        {featured.map((p, i) => {
+          const band = bands[p.id as keyof typeof bands];
+          const flip = i % 2 === 1;
+          return (
+            <article id={p.id} class={`${band.bg} text-ink`}>
+              <div class="grid gap-10 px-5 py-14 sm:px-10 md:py-20 lg:grid-cols-12 lg:items-center [&>*]:min-w-0">
+                <div
+                  class={`lg:col-span-6 ${flip ? "lg:order-2 lg:col-start-7" : ""}`}
+                >
+                  <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-[14px] font-semibold">
+                    <span class="wide text-[44px] font-black leading-none">
+                      {i + 1}
+                    </span>
+                    <span class="border-2 border-ink px-2 py-0.5">
+                      {p.status}
+                    </span>
+                    <span class="opacity-80">{p.kind}</span>
+                  </div>
+                  <h2
+                    lang="en"
+                    class="condensed mt-6 hyphens-auto break-words text-[44px] font-extrabold uppercase leading-[0.9] sm:text-[96px]"
+                  >
+                    {p.name}
+                  </h2>
+                  <p class="mt-5 text-[22px] font-semibold leading-snug sm:text-[26px]">
+                    {p.tagline}
+                  </p>
+                  <p class="mt-4 max-w-xl text-[16px] leading-relaxed opacity-85">
+                    {p.description}
+                  </p>
+                  <p class="mt-6 text-[15px]">
+                    <span class="font-semibold">Proves → </span>
+                    {p.demonstrates}
+                  </p>
+                  <div class="mt-8 flex flex-wrap gap-3">
+                    {p.links.map((l) => (
+                      <a
+                        href={l.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        class={`inline-flex items-center gap-1.5 whitespace-nowrap border-2 border-ink px-4 py-2.5 text-[14px] font-bold transition-colors duration-150 ease-out ${band.link}`}
+                      >
+                        {l.label} <ArrowUpRight size={16} />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+                <div
+                  class={`lg:col-span-5 ${flip ? "lg:order-1 lg:col-start-1" : "lg:col-start-8"}`}
+                >
+                  <AppSnapshot id={p.id} />
+                </div>
+              </div>
+            </article>
+          );
+        })}
+
+        {/* Site Selector: a smaller, clearly unfinished block */}
+        <article id={dev.id} class="bg-fog">
+          <div class="grid gap-8 px-5 py-12 sm:px-10 md:grid-cols-12 md:items-center [&>*]:min-w-0">
+            <div class="md:col-span-6">
+              <div class="flex flex-wrap items-center gap-3 text-[14px] font-semibold">
+                <span class="wide text-[28px] font-black leading-none">3</span>
+                <span class="bg-ink px-2.5 py-1 text-chalk">{dev.status}</span>
+                <span class="text-ink-soft">Owner testing pending</span>
+              </div>
+              <h2 class="condensed mt-4 text-[48px] font-extrabold uppercase leading-[0.9] sm:text-[60px]">
+                {dev.name}
+              </h2>
+              <p class="mt-3 text-[19px] font-semibold">{dev.tagline}</p>
+              <p class="mt-3 max-w-lg text-[15px] leading-relaxed text-ink-soft">
+                {dev.description}
+              </p>
+              <a
+                href={dev.links[0].href}
+                target="_blank"
+                rel="noreferrer"
+                class="mt-6 inline-flex items-center gap-1.5 whitespace-nowrap border-b-2 border-ink pb-0.5 text-[14px] font-bold"
+              >
+                {dev.links[0].label} <ArrowUpRight size={16} />
+              </a>
+            </div>
+            <div class="md:col-span-5 md:col-start-8">
+              <AppSnapshot id={dev.id} />
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section
+        id="story"
+        aria-labelledby="story-title"
+        class="mx-auto max-w-[1200px] px-5 py-14 sm:px-10"
+      >
+        <div class="grid gap-7 border-t border-current pt-10 md:grid-cols-12 md:gap-12">
+          <div class="md:col-span-4">
+            <h2
+              id="story-title"
+              class="condensed text-6xl uppercase font-extrabold"
+            >
+              Why I started IRL Labs
+            </h2>
+            <p class="mt-4 text-sm">Angela Orthmeyer, Founder</p>
+          </div>
+          <div class="max-w-[66ch] space-y-5 text-[17px] leading-relaxed md:col-span-8">
+            {founder.map((line) => (
+              <p>{line}</p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" class="bg-ink text-chalk">
+        <div class="grid gap-12 px-5 py-16 sm:px-10 md:py-24 lg:grid-cols-12">
+          <div class="lg:col-span-5">
+            <h2 class="condensed text-[64px] font-extrabold uppercase leading-[0.88] text-sun sm:text-[96px]">
+              Discuss a project
+            </h2>
+            <p class="mt-6 max-w-md text-[17px] leading-relaxed text-chalk/80">
+              Tell us what you are working on and where it stands today. We
+              reply to every message.
+            </p>
+            <div class="mt-10 grid gap-6 border-t border-chalk/25 pt-6 text-[15px] sm:grid-cols-2 lg:grid-cols-1">
+              <div>
+                <p class="font-bold">Investors</p>
+                <p class="mt-1 text-chalk/75">
+                  Choose “Investor inquiry” in the form.
+                </p>
+              </div>
+              <div>
+                <p class="font-bold">Product users</p>
+                <p class="mt-1 text-chalk/75">
+                  Visit{" "}
+                  <a
+                    href="https://role-wise.com/"
+                    class="underline underline-offset-4"
+                  >
+                    RoleWise
+                  </a>{" "}
+                  or{" "}
+                  <a
+                    href="https://irlwithfriends.com"
+                    class="underline underline-offset-4"
+                  >
+                    IRL with Friends
+                  </a>
+                  .
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-6 lg:col-start-7">
+            <ContactForm />
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="bg-ink flex flex-wrap items-end justify-between gap-4 border-t border-chalk/20 px-5 py-6 text-[13px] text-chalk/60 sm:px-10">
+      <span class="wide text-[16px] font-extrabold text-chalk">IRL LABS</span>
+      <span>
+        © {new Date().getFullYear()} {company.legal}
+      </span>
+      <a class="underline" href="/privacy/">
+        Privacy
+      </a>
+    </footer>
+  </div>
+</Layout>

@@ -1,0 +1,119 @@
+---
+import { Image } from "astro:assets";
+import { Maximize2 } from "@lucide/astro";
+import welcome from "../assets/welcome.png";
+import scenes from "../assets/scenes.png";
+import storefront from "../assets/brooklyn.webp";
+const { id } = Astro.props;
+const phone = id === "irl";
+const [src, alt]: [ImageMetadata, string] = phone
+  ? [scenes, "IRL with Friends · Scenes"]
+  : id === "rolewise"
+    ? [welcome, "RoleWise · Dark welcome screen with Hoot and the product tour"]
+    : [
+        storefront,
+        "Site Selector · Conceptual view of Brooklyn opportunity areas",
+      ];
+---
+
+{id === "aof" ? (
+  <figure class="border border-chalk/40 p-6">
+    <figcaption class="text-sm font-bold uppercase text-sun">
+      Lightweight mission template · excerpt
+    </figcaption>
+    <div class="mt-5 font-mono text-sm leading-7">
+      <strong>## Human authority</strong>
+      <br />
+      - Accountable human:
+      <br />
+      - Decisions retained by that human:
+      <br />
+      <br />
+      <strong>## Budget and stop limits</strong>
+      <br />
+      - Funded execution phase: For example, discovery, definition, design,
+      implementation, verification, staging, or pilot
+      <br />
+      - Maximum allocation:
+      <br />
+      - Maximum elapsed time:
+      <br />- Maximum attempts on one blocker: Two
+    </div>
+  </figure>
+) : (
+  <>
+    <button
+      type="button"
+      aria-label={"Enlarge screenshot of " + alt}
+      aria-haspopup="dialog"
+      class="snapshot mx-auto block w-full cursor-zoom-in"
+      style={{ maxWidth: phone ? "265px" : "790px" }}
+    >
+      <Image
+        src={src}
+        alt={alt}
+        widths={[320, 640, src.width].filter((w) => w <= src.width)}
+        sizes={phone ? "265px" : "(min-width:1024px) 42vw, 94vw"}
+        quality={94}
+        class="block w-full h-auto border-2 border-ink"
+        style={{
+          borderRadius: phone ? "24px" : "4px",
+          boxShadow: "6px 6px 0 currentColor",
+        }}
+      />
+      <span class="mt-5 flex items-center justify-center gap-2 text-sm font-bold">
+        <Maximize2 size={15} /> Enlarge screenshot
+      </span>
+    </button>
+    <dialog
+      aria-label={alt}
+      class="m-auto max-w-[96vw] max-h-[96dvh] bg-white text-black backdrop:bg-black/80"
+    >
+      <div class="flex justify-between items-center p-3 gap-4 text-sm font-semibold">
+        <span>
+          {alt}
+          {!phone && (
+            <span class="block text-xs font-normal min-[875px]:hidden">
+              Swipe sideways to see the full screen →
+            </span>
+          )}
+        </span>
+        <form method="dialog">
+          <button class="border-2 border-black px-3 py-2">Close</button>
+        </form>
+      </div>
+      <div
+        class="overflow-auto max-h-[80dvh]"
+        tabindex="0"
+        role="region"
+        aria-label="Full screenshot"
+      >
+        <img
+          loading="lazy"
+          src={src.src}
+          width={src.width}
+          height={src.height}
+          alt={alt}
+          class="mx-auto max-w-none h-auto"
+          style={{
+            width: phone ? "min(94vw,38dvh)" : "min(1200px, max(94vw, 820px))",
+          }}
+        />
+      </div>
+    </dialog>
+  </>
+)}
+<script>
+  for (const trigger of document.querySelectorAll<HTMLButtonElement>(
+    ".snapshot",
+  )) {
+    const dialog = trigger.nextElementSibling as HTMLDialogElement;
+    trigger.onclick = () => {
+      trigger.focus({ preventScroll: true });
+      dialog.showModal();
+    };
+    dialog.onclick = (e) => {
+      if (e.target === dialog) dialog.close();
+    };
+  }
+</script>

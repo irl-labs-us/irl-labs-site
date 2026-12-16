@@ -1,0 +1,52 @@
+@import "tailwindcss" source("./");
+@font-face {
+  font-family: Archivo;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2")
+    format("woff2");
+}
+@theme {
+  --font-sans: "Archivo", system-ui, sans-serif;
+  --color-chalk: #f3f2ee;
+  --color-ink: #0f0f0f;
+  --color-ink-soft: #4a4a46;
+  --color-sun: #f2d04b;
+  --color-coral: #f2906f;
+  --color-fog: #dcdbd4;
+}
+
+.wide {
+  font-stretch: 112%;
+}
+.condensed {
+  font-stretch: 75%;
+}
+
+body {
+  background: var(--color-chalk);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+  box-shadow:
+    0 0 0 4px white,
+    0 0 0 8px black;
+}
+.condensed {
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: reduce) {
+  html body * {
+    transition: none;
+    scroll-behavior: auto;
+  }
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}

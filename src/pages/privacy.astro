@@ -1,0 +1,41 @@
+---
+import Layout from "../components/Layout.astro";
+---
+
+<Layout title="Privacy | IRL Labs">
+  <main class="mx-auto max-w-2xl p-6 space-y-6 text-lg leading-relaxed">
+    <a href="/" class="font-bold underline">
+      IRL LABS
+    </a>
+    <h1 class="condensed uppercase text-6xl font-extrabold">Privacy</h1>
+    <p>
+      Cloudflare hosts this website and processes request information such
+      as your IP address to serve and protect the site. Cloudflare provides DNS,
+      spam protection and contact delivery. We use local fonts and images and
+      add no analytics or advertising trackers.
+    </p>
+    <p>
+      When you use the form, Cloudflare Turnstile checks browser and network
+      signals to detect abuse. Our Worker uses your IP address for rate limiting
+      and verification. It checks your name, email, inquiry type, optional
+      organization and message and sends them by email to our inbox so we can
+      respond.
+    </p>
+    <p>
+      The Worker has no inquiry database and does not log your form fields.
+      Messages may remain in our mailbox. Other sites linked here have their own
+      privacy practices.
+    </p>
+    <p>
+      Read the{" "}
+      <a class="underline" href="https://www.cloudflare.com/privacypolicy/">
+        Cloudflare privacy policy
+      </a>{" "}
+      or ask us at{" "}
+      <a class="underline" href="mailto:hello@irllabs.studio">
+        hello@irllabs.studio
+      </a>
+      .
+    </p>
+  </main>
+</Layout>

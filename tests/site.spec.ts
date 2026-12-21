@@ -133,7 +133,14 @@ test("mobile menu, consulting details and Site Selector zoom", async ({
   });
   await shot.click();
   const viewer = page.getByRole("dialog", { name: "Site Selector" });
-  await expect(viewer.getByRole("img", { name: /Next Block/ })).toBeVisible();
+  const map = viewer.getByRole("img", {
+    name: /street map.*foot traffic and competition/,
+  });
+  await expect(map).toBeVisible();
+  await map.evaluate((image: HTMLImageElement) => image.decode());
+  expect(await map.getAttribute("src")).toEqual(
+    await shot.getAttribute("data-full"),
+  );
   await viewer.getByRole("button", { name: "Zoom in" }).click();
   await expect(viewer.locator(".viewerBody")).toHaveClass(/magnified/);
   await viewer.getByRole("button", { name: "Fit image" }).click();

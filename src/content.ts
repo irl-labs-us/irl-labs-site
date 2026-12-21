@@ -94,7 +94,7 @@ export const services = [
 ];
 
 export const founderIntro =
-  "I’m Angela Orthmeyer. I served in the Peace Corps in Panama and did environmental research with NOAA. At RapidSOS, I built geospatial infrastructure to help route emergency data to the right 911 center.";
+  "I wanted to build a studio around what happens after you close the app. Maybe you meet a friend, apply for a job you’re excited about or take a walk down a block you’d overlooked.";
 
 export const founder = [
   "I first sketched the idea for IRL with Friends with a pencil and paper. The mission was lofty: to foster authentic connections, in real life, by thoughtfully matching people to places, venues and events based on shared values, behaviors and purpose, while prioritizing privacy, trust, safety and the joy of social discovery.",

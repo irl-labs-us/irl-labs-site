@@ -92,13 +92,17 @@ test("the opening links to the prototype and founder on desktop and mobile", asy
 }) => {
   const opening = page.locator(".opening");
   await expect(
-    opening.getByRole("img", { name: /Dark map of Brooklyn/ }),
+    opening.getByRole("img", {
+      name: /Dark map of Brooklyn with illustrative/,
+    }),
   ).toBeVisible();
-  const detail = opening.getByRole("button", { name: "Map detail" });
+  const detail = opening.getByRole("button", { name: "Illustrative areas" });
   await detail.click();
   const overview = page.getByRole("dialog", { name: "Site Selector overview" });
   await expect(
-    overview.getByRole("img", { name: /Dark map of Brooklyn/ }),
+    overview.getByRole("img", {
+      name: /Dark map of Brooklyn with illustrative/,
+    }),
   ).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(detail).toBeFocused();
@@ -144,7 +148,7 @@ test("mobile menu, consulting details and Site Selector zoom", async ({
   await shot.click();
   const viewer = page.getByRole("dialog", { name: "Site Selector" });
   const map = viewer.getByRole("img", {
-    name: /street map.*foot traffic and competition/,
+    name: /Brooklyn street map with illustrative contours.*foot traffic and competition/,
   });
   await expect(map).toBeVisible();
   await map.evaluate((image: HTMLImageElement) => image.decode());

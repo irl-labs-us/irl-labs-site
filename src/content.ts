@@ -7,7 +7,7 @@ export const company = {
   name: "IRL Labs",
   legal: "IRL Labs, LLC",
   positioningLead: "Complex problems.",
-  positioningTail: "Thoughtful technology.",
+  positioningTail: "Thoughtful technology",
   studio,
   audience,
   approach,
@@ -20,7 +20,8 @@ export const company = {
 
 export const framework = {
   name: "Agentic Organization Framework",
-  headline: "What should we build first?",
+  headline: "What should we",
+  emphasis: "build first?",
   summary:
     "We start with a decision your customer needs to make. Together we sketch a solution, test it with users and break the work into milestones. We can lead product development alongside your engineers or build it ourselves.",
   href: "https://github.com/irl-labs-us/agentic-org-framework",
@@ -102,3 +103,4 @@ export const founder = [
   "I'm particularly interested in the relationship between humans and technology. What should we automate? What should we preserve? And how can we build technology that gives us more time and space to be human?",
 ];
 export const email = "hello@irllabs.studio";
+export const mapSource = "https://data.cityofnewyork.us/d/wmsu-5muw";

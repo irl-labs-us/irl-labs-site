@@ -32,8 +32,24 @@ for (const width of [375, 390, 768, 1024, 1280, 1440]) {
     ).toBe(width);
     expect(
       await page.evaluate(() =>
-        [...document.querySelectorAll("h1,h2,h3,article,section")]
-          .filter((e) => e.scrollWidth > e.clientWidth + 1)
+        // The map registration marks, contours and phone intentionally cross
+        // their section edges. Keep content inside the viewport at every width.
+        [
+          ...document.querySelectorAll(
+            "h1,h2,h3,p,summary,figcaption,article,section,a,button:not([hidden])",
+          ),
+        ]
+          .filter((e) => {
+            if (e.classList.contains("skip")) return false;
+            const box = e.getBoundingClientRect();
+            if (!box.width) return false;
+            return (
+              box.left < -1 ||
+              box.right > innerWidth + 1 ||
+              (!e.matches("article,section,button,a") &&
+                e.scrollWidth > e.clientWidth + 1)
+            );
+          })
           .map((e) => e.textContent?.slice(0, 32)),
       ),
     ).toEqual([]);
@@ -74,8 +90,10 @@ for (const width of [375, 390, 768, 1024, 1280, 1440]) {
 test("the opening links to the prototype and founder on desktop and mobile", async ({
   page,
 }) => {
-  const opening = page.locator("#top");
+  const opening = page.locator(".opening");
   await expect(opening.getByRole("img")).toBeVisible();
+  await page.locator(".mast .logo").hover();
+  await expect(page.locator(".mast .mark")).toHaveCSS("transform", "none");
   await expect(opening.locator("strong")).toHaveText(
     "mission-driven founders and small teams.",
   );
@@ -91,6 +109,37 @@ test("the opening links to the prototype and founder on desktop and mobile", asy
   await expect(page.locator("#site-selector")).toBeInViewport();
   await opening.getByRole("link", { name: /Angela, founder/ }).click();
   await expect(page.locator("#story")).toBeInViewport();
+});
+
+test("mobile menu, consulting details and Site Selector zoom", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const menu = page.getByRole("button", { name: "Menu" });
+  await menu.click();
+  await expect(page.locator("#nav a").first()).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeFocused();
+  await expect(menu).toHaveAttribute("aria-expanded", "false");
+  await menu.click();
+  await page.getByRole("link", { name: "Consulting", exact: true }).click();
+  await expect(page.locator("#services")).toBeInViewport();
+  await expect(menu).toHaveAttribute("aria-expanded", "false");
+  const detail = page.locator("#services details").nth(1);
+  await detail.locator("summary").click();
+  await expect(detail.locator("p").first()).toBeVisible();
+  const shot = page.getByRole("button", {
+    name: "Enlarge Site Selector screenshot",
+  });
+  await shot.click();
+  const viewer = page.getByRole("dialog", { name: "Site Selector" });
+  await expect(viewer.getByRole("img", { name: /Next Block/ })).toBeVisible();
+  await viewer.getByRole("button", { name: "Zoom in" }).click();
+  await expect(viewer.locator(".viewerBody")).toHaveClass(/magnified/);
+  await viewer.getByRole("button", { name: "Fit image" }).click();
+  await expect(viewer.locator(".viewerBody")).not.toHaveClass(/magnified/);
+  await page.keyboard.press("Escape");
+  await expect(shot).toBeFocused();
 });
 
 for (const path of ["/", "/privacy/", "/missing-page/"])
@@ -112,9 +161,11 @@ test("inquiry", async ({ page }) => {
       headers: { "access-control-allow-origin": "*" },
     });
   });
-  const submit = page.locator("#inquiry button");
-  await page.getByText("Investor inquiry", { exact: true }).click();
-  await expect(page.getByText("Firm or fund", { exact: true })).toBeVisible();
+  const submit = page.locator('#inquiry button[type="submit"]');
+  await page
+    .getByRole("combobox", { name: "What is this about?" })
+    .selectOption("investor");
+  await expect(page.getByLabel("Firm or fund")).toBeVisible();
   await submit.click();
   await expect(page.locator("#feedback")).toHaveText("Add your name.");
   await page.fill("[name=name]", "Test");

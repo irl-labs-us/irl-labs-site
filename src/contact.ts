@@ -6,6 +6,7 @@ function required<T extends HTMLElement>(selector: string) {
 }
 const form = required<HTMLFormElement>("#inquiry");
 const submit = required<HTMLButtonElement>("#inquiry button");
+const submitLabel = required("#inquiry button span");
 const again = required<HTMLButtonElement>("#again");
 const status = required("#feedback");
 const msg = required<HTMLTextAreaElement>("#inquiry textarea");
@@ -26,7 +27,7 @@ let widget: string;
 const failed = () => {
   token = "";
   status.textContent =
-    "Verification unavailable. Reload to retry or email us below.";
+    "Verification unavailable. Reload to retry or email us directly.";
 };
 if (key && endpoint) {
   const script = document.createElement("script");
@@ -66,7 +67,9 @@ form.onchange = () => {
       ? initial
       : "What can we help with?";
   if (!busy)
-    submit.textContent = investor ? "Send investor inquiry" : "Send message";
+    submitLabel.textContent = investor
+      ? "Send investor inquiry"
+      : "Send message";
 };
 again.onclick = () => {
   form.hidden = false;
@@ -96,13 +99,13 @@ form.onsubmit = async (event) => {
   }
   if (!token) {
     status.textContent =
-      "Verification required. Wait a moment and retry, or email us below.";
+      "Verification required. Wait a moment and retry, or email us directly.";
     return;
   }
   busy = true;
   submit.disabled = true;
-  const label = submit.textContent;
-  status.textContent = submit.textContent = "Sending…";
+  const label = submitLabel.textContent;
+  status.textContent = submitLabel.textContent = "Sending…";
   try {
     const response = await fetch(endpoint, {
       method: "POST",
@@ -123,11 +126,11 @@ form.onsubmit = async (event) => {
     status.focus();
   } catch {
     status.textContent =
-      "We couldn’t confirm delivery. Please try again in a minute or email us below.";
+      "We couldn’t confirm delivery. Please try again in a minute or email us directly.";
   } finally {
     busy = false;
     submit.disabled = false;
-    submit.textContent = label;
+    submitLabel.textContent = label;
     token = "";
     if (widget) window.turnstile.reset(widget);
   }

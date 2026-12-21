@@ -1,0 +1,87 @@
+---
+import { X } from "@lucide/astro";
+import { mapSource } from "../content";
+---
+
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewerHead">
+    <strong id="viewer-title"></strong>
+    <form method="dialog">
+      <button class="close">
+        Close <X class="icon" aria-hidden="true" />
+      </button>
+    </form>
+  </div>
+  <div
+    class="viewerBody"
+    tabindex="0"
+    role="region"
+    aria-label="Image detail"
+  ></div>
+  <button type="button" class="zoomControl" aria-pressed="false">
+    Zoom in
+  </button>
+  <p class="source" hidden>
+    Illustration using{" "}
+    <a href={mapSource} rel="noreferrer" target="_blank">
+      NYC Department of City Planning census blocks
+    </a>
+    . The circles are decorative.
+  </p>
+</dialog>
+
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>("#viewer")!;
+  const frame = viewer.querySelector<HTMLElement>(".viewerBody")!;
+  const zoom = viewer.querySelector<HTMLButtonElement>(".zoomControl")!;
+  const label = viewer.querySelector<HTMLElement>("#viewer-title")!;
+  const source = viewer.querySelector<HTMLElement>(".source")!;
+
+  function scaleView(expanded: boolean) {
+    zoom.setAttribute("aria-pressed", String(expanded));
+    zoom.textContent = expanded ? "Fit image" : "Zoom in";
+    frame.classList.toggle("magnified", expanded);
+    frame.scrollLeft = (frame.scrollWidth - frame.clientWidth) / 2;
+    frame.scrollTop = 0;
+  }
+
+  function toggleZoom() {
+    scaleView(!frame.classList.contains("magnified"));
+  }
+
+  zoom.addEventListener("click", toggleZoom);
+  frame.addEventListener("click", toggleZoom);
+  viewer.addEventListener("click", (event) => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener("close", () => frame.replaceChildren());
+
+  for (const trigger of document.querySelectorAll<HTMLButtonElement>(
+    'button[aria-controls="viewer"]',
+  )) {
+    trigger.addEventListener("click", () => {
+      const preview = trigger.matches(".snapshot")
+        ? trigger
+        : document.querySelector<HTMLButtonElement>(".plate.snapshot")!;
+      const original = preview.querySelector("img")!;
+      const image = new Image();
+      image.alt = original.alt;
+      image.src = preview.dataset.full!;
+      label.textContent = preview.dataset.title!;
+      frame.classList.toggle("portrait", preview.classList.contains("friends"));
+      const overlay = preview.closest(".print")?.querySelector("svg.detail");
+      source.hidden = !overlay;
+      if (overlay) {
+        const plate = document.createElement("div");
+        plate.className = "plate";
+        plate.append(image, overlay.cloneNode(true));
+        frame.replaceChildren(plate);
+      } else {
+        frame.replaceChildren(image);
+      }
+      trigger.focus({ preventScroll: true });
+      viewer.showModal();
+      scaleView(false);
+    });
+  }
+</script>

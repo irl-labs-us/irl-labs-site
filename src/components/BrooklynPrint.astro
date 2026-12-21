@@ -1,0 +1,88 @@
+---
+import { Image } from "astro:assets";
+import { ArrowDown, Maximize } from "@lucide/astro";
+import print from "../assets/brooklyn-print.webp";
+import { siteSelector } from "../content";
+---
+
+<figure class="study">
+  <div class="print">
+    <button
+      type="button"
+      class="plate snapshot"
+      data-title="Brooklyn, New York"
+      data-full={print.src}
+      aria-label="Enlarge the map of Brooklyn, Manhattan and the East River"
+      aria-haspopup="dialog"
+      aria-controls="viewer"
+    >
+      <Image
+        src={print}
+        alt="A print of Brooklyn’s waterfront and the East River with overlapping yellow and coral circles"
+        widths={[440, 640, 860, 1200, print.width]}
+        sizes="(max-width: 760px) 90vw, min(45vw, 750px)"
+        quality={72}
+        priority
+      />
+    </button>
+    <svg viewBox="0 0 680 570" class="detail" aria-hidden="true">
+      <g class="names">
+        <g transform="translate(179 82) rotate(24)">
+          <rect x="-74" y="-14" width="148" height="25" fill="#f6f3e9" />
+          <text x="0" y="4">
+            MANHATTAN
+          </text>
+        </g>
+        <g transform="translate(444 401) rotate(-7)">
+          <rect x="-80" y="-16" width="160" height="31" fill="#fd7552" />
+          <text x="0" y="6" style="font-size:18px;letter-spacing:4px">
+            BROOKLYN
+          </text>
+        </g>
+      </g>
+      <text x="32" y="336" transform="rotate(-28 32 336)" class="river">
+        East River
+      </text>
+      <g transform="translate(635 48)">
+        <circle r="25" stroke="#151714" stroke-width="1" fill="#f6f3e9" />
+        <path
+          d="M0 -18L-9 14L0 7L9 14Z"
+          stroke="#151714"
+          stroke-width="1.4"
+          fill="none"
+        />
+        <path d="M0 -18L-9 14L0 7Z" />
+      </g>
+      <g transform="translate(330 294)" stroke="#161513">
+        <circle r="14.5" stroke-width="1.5" fill="#f9f6ef" />
+        <path d="M-24 0H24M0 -24V24" stroke-width="1.5" />
+        <circle r="6" fill="#161513" />
+      </g>
+    </svg>
+    <i></i>
+    <i></i>
+    <i></i>
+    <i></i>
+  </div>
+  <figcaption>
+    <div class="plateTitle">
+      <a class="captionTitle" href={`#${siteSelector.id}`}>
+        {siteSelector.name} <ArrowDown class="icon" aria-hidden="true" />
+      </a>
+      <button
+        class="enlarge"
+        type="button"
+        aria-haspopup="dialog"
+        aria-controls="viewer"
+      >
+        Map detail <Maximize class="icon" aria-hidden="true" />
+      </button>
+    </div>
+    <p>
+      {siteSelector.caption}{" "}
+      <a class="by" href="#story" aria-label="Angela, founder of IRL Labs">
+        — Angela
+      </a>
+    </p>
+  </figcaption>
+</figure>

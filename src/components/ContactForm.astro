@@ -1,5 +1,5 @@
 ---
-import { email } from "../content";
+import { ArrowRight } from "@lucide/astro";
 import { inquiryTypes, limits } from "../../worker/src/schema";
 const key = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT;
@@ -16,27 +16,19 @@ if (
   method="post"
   data-key={key}
   data-endpoint={endpoint}
-  class="flex flex-col gap-5"
   novalidate
 >
-  <fieldset>
-    <legend class="mb-2 text-sm font-medium">What is this about?</legend>
-    <div class="flex flex-wrap gap-2">
+  <label>
+    What is this about?
+    <select name="type">
       {inquiryTypes.map((t) => (
-        <label class="cursor-pointer border border-neutral-500 px-3.5 py-2 text-sm has-checked:bg-sun has-checked:border-sun has-checked:text-ink has-focus-visible:outline">
-          <input
-            class="sr-only"
-            type="radio"
-            name="type"
-            value={t.id}
-            checked={t.id === "project"}
-          />
+        <option value={t.id} selected={t.id === "project"}>
           {t.label}
-        </label>
+        </option>
       ))}
-    </div>
-  </fieldset>
-  <div class="grid gap-4 sm:grid-cols-2">
+    </select>
+  </label>
+  <div class="fields">
     <label>
       Name
       <input required name="name" autocomplete="name" maxlength={limits.name} />
@@ -46,71 +38,36 @@ if (
       <input
         required
         name="email"
-        autocomplete="email"
         type="email"
+        autocomplete="email"
         maxlength={limits.email}
       />
     </label>
   </div>
   <label>
-    <span id="org">Company</span>
-    <span class="sr-only">optional</span>
-    <input
-      name="org"
-      autocomplete="organization"
-      placeholder="Optional"
-      maxlength={limits.org}
-    />
+    <span id="org">Company</span> (optional)
+    <input name="org" autocomplete="organization" maxlength={limits.org} />
   </label>
   <label>
     Message
     <textarea
       required
       name="message"
-      rows="4"
+      rows="2"
       maxlength={limits.message}
-      placeholder="What are you working on, where does it stand today, and what would a good outcome look like?"
     ></textarea>
   </label>
   <input hidden name="website" tabindex="-1" autocomplete="off" />
   <div id="challenge"></div>
-  <button
-    disabled
-    type="submit"
-    class="self-start bg-sun text-ink px-6 py-3 text-[15px] font-semibold hover:opacity-90 disabled:opacity-75"
-  >
-    Send message
-  </button>
+  <div class="send">
+    <button disabled type="submit" class="button primary">
+      <span>Send message</span>
+      <ArrowRight class="icon" aria-hidden="true" />
+    </button>
+  </div>
 </form>
 <div id="feedback" role="status" tabindex="-1" class="mt-3"></div>
 <button id="again" hidden class="mt-3 underline">
   Send another message
 </button>
-<p class="mt-4 text-sm">
-  Or email{" "}
-  <a class="underline" href={"mailto:" + email}>
-    {email}
-  </a>
-</p>
-<style>
-  label:has(input:not([type="radio"])),
-  label:has(textarea) {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    font-size: 14px;
-    font-weight: 500;
-  }
-  input:not([type="radio"]),
-  textarea {
-    background: #1b1b1b;
-    border: 1px solid #888;
-    padding: 10px 12px;
-    font-size: 16px;
-    font-weight: 400;
-  }
-  ::placeholder {
-    color: #b6b5af;
-  }
-</style>
 <script src="../contact.ts"></script>

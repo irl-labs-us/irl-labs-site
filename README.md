@@ -33,11 +33,11 @@ Root wrangler.jsonc runs npm run build before Wrangler reads dist/, even when Cl
 
 ## Editing
 
-Edit the studio introduction, founder story, method, services, products and links in `src/content.ts`. The two-sentence introduction also supplies the page description. The `featured` projects alternate in colored bands. The `siteSelector` prototype appears both in the opening and in the lab. Keep the visible map credits in sync with the original when changing the crop.
+Edit the studio introduction, founder story, method, services, products and links in `src/content.ts`. The two-sentence introduction also supplies the page description. The `featured` projects alternate in colored bands. The Studio Journal opening uses a separate Brooklyn print in `src/components/BrooklynPrint.astro`, illustrated with [NYC Department of City Planning census blocks](https://data.cityofnewyork.us/d/wmsu-5muw). The Site Selector image in the lab shows the Next Block prototype running locally with a basemap rendered from NYC and US Census data. Keep the visible map credits when replacing the screenshot.
 
 To add a project, update `featured`, the band colors in `src/pages/index.astro` and the screenshot and alt text in `src/components/AppSnapshot.astro`. Preserve anchor IDs and review the consulting links. Add new static pages to `public/sitemap.xml`.
 
-Replace approved originals in src/assets and update src/components/AppSnapshot.astro. Keep aspect ratios, check full-size dialogs and inspect new preview widths. Archivo is bundled locally with its license. Theme tokens live in src/style.css. Review public/social.png when the headline changes. Shared inquiry categories and limits live in worker/src/schema.ts. Keep the public email in content, privacy page, tests and Worker sender consistent.
+Replace approved originals in `src/assets`. Keep aspect ratios, check full-size images in `src/components/Viewer.astro` and inspect new preview widths. Archivo and Newsreader are served locally with their licenses. Shared theme tokens live in `src/style.css` and homepage styles live in `src/journal.css`. Review public/social.png when the headline changes. Shared inquiry categories and limits live in worker/src/schema.ts. Keep the public email in content, privacy page, tests and Worker sender consistent.
 
 ## Contact delivery
 

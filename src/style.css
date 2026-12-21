@@ -9,11 +9,11 @@
 }
 @theme {
   --font-sans: "Archivo", system-ui, sans-serif;
-  --color-chalk: #f3f2ee;
-  --color-ink: #0f0f0f;
+  --color-chalk: #f7f4ec;
+  --color-ink: #161713;
   --color-ink-soft: #4a4a46;
-  --color-sun: #f2d04b;
-  --color-coral: #f2906f;
+  --color-sun: #f5d049;
+  --color-coral: #f49170;
   --color-fog: #dcdbd4;
 }
 

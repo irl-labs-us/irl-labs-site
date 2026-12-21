@@ -1,85 +1,49 @@
-// Shared working copy for the IRL Labs, LLC landing page. Every direction reads from here,
-// so messaging, project order and links stay identical across options.
+const studio = "IRL Labs is a New York City research and technology studio for";
+const audience = "mission-driven founders and small teams.";
+const approach =
+  "We design and build software with you, deciding together where AI can save time and where people need the final say.";
 
 export const company = {
   name: "IRL Labs",
   legal: "IRL Labs, LLC",
-  positioning: "Complex problems. Thoughtful technology.",
-  /** Split for directions that set the headline on two lines. */
   positioningLead: "Complex problems.",
-  positioningTail: "Thoughtful technology.",
-  intro:
-    "IRL Labs is an independent research and technology studio. We study how people use technology, build products of our own and work with teams on questions that span product design, data and the way people work together.",
+  positioningTail: "Thoughtful technology",
+  studio,
+  audience,
+  approach,
+  intro: [studio, audience, approach].join(" "),
   hybrid:
     "IRL stands for “in real life.” We judge a tool by what it helps people do once they put it down.",
-  labWork: "Questions we’re exploring and products we’ve built.",
-  connection:
-    "Could IRL with Friends help two people start a conversation, then get out of the way?",
-  attention:
-    "When does working with an AI agent leave more room for creativity and teamwork? When does checking its work become exhausting?",
   primaryCta: "Discuss a project",
   secondaryCta: "Explore the lab",
-  workCta: "Explore our work",
 };
 
-/** Why a founder, small business or team would pick IRL Labs. Plain claims we can stand behind. */
-export const fit = [
-  {
-    title: "Founders",
-    body: "You have a working demo. We help you decide what to keep, what to test with users and what it will take to launch.",
-  },
-  {
-    title: "Early-stage startups",
-    body: "You need product or engineering leadership for a release. We work alongside your team to set priorities and get it out the door.",
-  },
-  {
-    title: "Established small businesses",
-    body: "Your team spends hours combining spreadsheets. We build data pipelines and custom tools around the way you work.",
-  },
-  {
-    title: "Mission-driven organizations",
-    body: "Your team has limited technical capacity. We help you test where AI agents can ease routine work and where people need to stay involved.",
-  },
-];
-
-export type ProjectId = "rolewise" | "irl" | "aof" | "site-selector";
-
-export type Project = {
-  id: ProjectId;
-  name: string;
-  kind: string;
-  status: string;
-  statusTone: "beta" | "shipped" | "open" | "dev";
-  tagline: string;
-  description: string;
-  demonstrates: string;
-  links: { label: string; href: string }[];
+export const framework = {
+  name: "Agentic Organization Framework",
+  headline: "What should we",
+  emphasis: "build first?",
+  summary:
+    "We start with a decision your customer needs to make. Together we sketch a solution, test it with users and break the work into milestones. We can lead product development alongside your engineers or build it ourselves.",
+  href: "https://github.com/irl-labs-us/agentic-org-framework",
 };
 
-/** Order is agreed: RoleWise, IRL with Friends, Agentic Organization Framework, then Site Selector. */
-export const projects: Project[] = [
+export const featured = [
   {
     id: "rolewise",
     name: "RoleWise",
-    kind: "AI job-search product",
     status: "Public beta",
-    statusTone: "beta",
-    tagline: "A more intentional job search, powered by AI.",
+    tagline: "Is this job worth applying for?",
     description:
-      "A personalized job-search product that connects career assessment, job discovery, tailored applications and interview preparation in one flow.",
-    demonstrates: "Personalized AI workflows and agent orchestration",
+      "A job title tells you very little about how you’d spend your day. RoleWise starts with what you want from your next role and compares it with the work in each posting. If you decide to apply, it helps you draw on your own experience for the application and interview.",
     links: [{ label: "role-wise.com", href: "https://role-wise.com/" }],
   },
   {
     id: "irl",
     name: "IRL with Friends",
-    kind: "Consumer mobile app",
-    status: "On the App Store",
-    statusTone: "shipped",
-    tagline: "Helping people connect in real life.",
+    status: null,
+    tagline: "An app to get you off the apps.",
     description:
-      "A mobile app that brings friends, plans and local discovery together, so getting together takes less back-and-forth.",
-    demonstrates: "Consumer product design and launch delivery",
+      "It’s easy to say “let’s get together” and spend the next week trading messages about where to go. IRL with Friends is a free app for finding nearby events and making plans with the people you want to see.",
     links: [
       {
         label: "App Store",
@@ -88,147 +52,49 @@ export const projects: Project[] = [
       { label: "irlwithfriends.com", href: "https://irlwithfriends.com" },
     ],
   },
-  {
-    id: "aof",
-    name: "Agentic Organization Framework",
-    kind: "Open framework and toolkit",
-    status: "Open source",
-    statusTone: "open",
-    tagline: "A practical framework for human-led, agent-assisted work.",
-    description:
-      "Our open framework and executable toolkit for disciplined, AI-assisted development. It connects strategy, scoped work, budgets, evaluation, human ownership and delivery controls.",
-    demonstrates: "Repeatable delivery with evaluation and human oversight",
-    links: [
-      {
-        label: "GitHub",
-        href: "https://github.com/irl-labs-us/agentic-org-framework",
-      },
-    ],
-  },
-  {
-    id: "site-selector",
-    name: "Site Selector",
-    kind: "Prototype",
-    status: "In development",
-    statusTone: "dev",
-    tagline: "Exploring the next location for a neighborhood business.",
-    description:
-      "A prototype helping independent Brooklyn coffee-shop owners compare blocks and storefronts, business assumptions, tradeoffs and evidence gaps. Owner testing is pending.",
-    demonstrates: "Early-stage discovery, built in the open",
-    links: [
-      {
-        label: "Source on GitHub",
-        href: "https://github.com/irl-labs-us/site-selector/tree/staging",
-      },
-    ],
-  },
-];
+] as const;
 
-/** The products and prototypes shown as portfolio evidence. The framework has its own section. */
-export const portfolio = projects.filter((p) => p.id !== "aof");
+export const siteSelector = {
+  id: "site-selector",
+  name: "Site Selector",
+  status: "Prototype in testing",
+  caption:
+    "A friend needs a new location for his business. He’s testing a map I built to help him decide which Brooklyn blocks to visit first.",
+  tagline: "Where should a small business open next?",
+  description:
+    "One block has more foot traffic. Another has fewer competitors. Site Selector lets a small business owner adjust how much each factor matters and see how the shortlist changes. A Brooklyn business owner is testing the prototype as he looks for a new location.",
+  href: "https://github.com/irl-labs-us/site-selector/tree/staging",
+} as const;
 
-/** The Agentic Organization Framework, presented as the shared engine behind all three studio areas. */
-export const framework = {
-  project: projects.find((p) => p.id === "aof") as Project,
-  name: "Agentic Organization Framework",
-  short: "AOF",
-  headline: "One open method behind everything we do.",
-  summary:
-    "Our open Agentic Organization Framework helps teams decide which tasks to give an AI agent, what information it can use and who has the final say.",
-  beyondSoftware:
-    "For a data team, that might mean having an agent flag unusual records while an analyst investigates what happened. For a creative team, it might mean leaving the first round of ideas entirely to people.",
-  aiNote:
-    "We start by asking what people want to keep doing together. Then we decide what to automate, what to keep private and when to pause for human judgment.",
-  statusNote:
-    "Public on GitHub and evolving as we use it. It is our working method, not a packaged product.",
-  href: "https://github.com/irl-labs-us/agentic-org-framework",
-  stages: [
-    {
-      id: "strategy",
-      name: "Strategy",
-      body: "Every piece of work traces back to a goal agreed with you, so effort goes where it matters.",
-    },
-    {
-      id: "missions",
-      name: "Bounded missions",
-      body: "Work is split into missions with explicit scope, budget and time limits before anything starts.",
-    },
-    {
-      id: "evals",
-      name: "Evaluations",
-      body: "We define what good looks like up front and check every output against it, whoever or whatever produced it.",
-    },
-    {
-      id: "review",
-      name: "Review and testing",
-      body: "Code, analysis and workflow changes are reviewed by a person and tested before they are used.",
-    },
-    {
-      id: "ownership",
-      name: "Human ownership",
-      body: "A named person owns each mission and its result. Agents assist; they never sign off.",
-    },
-    {
-      id: "controls",
-      name: "Delivery controls",
-      body: "Releases, data changes and access need human approval and leave a record you can review.",
-    },
-    {
-      id: "handoff",
-      name: "Handoff",
-      body: "You receive the work, its documentation and the practices behind it, so your team can carry on.",
-    },
-  ],
-};
+export type ProjectId =
+  (typeof featured)[number]["id"] | typeof siteSelector.id;
 
-/** Three kinds of client work, given equal weight. Examples are typical work, never named clients. */
 export const services = [
   {
-    id: "product",
     name: "Product strategy and development",
-    short: "Product",
     summary:
-      "Take a prototype or an idea to a reliable product: what to build, for whom, and how it holds up once real people use it.",
-    typical: [
-      "Product strategy and scoping",
-      "UX and visual design",
-      "Full-stack engineering",
-      "Testing, launch and handoff",
-    ],
-    evidence: [
-      { label: "RoleWise", href: "#rolewise" },
-      { label: "IRL with Friends", href: "#irl" },
-    ],
+      "Founders can start with a sketch or a working demo. We help you decide which features to keep, test what’s missing and turn the design into a release plan your engineers can use.",
+    evidence: featured.map((project) => ({
+      label: project.name,
+      href: `#${project.id}`,
+    })),
   },
   {
-    id: "data",
-    name: "Data and geospatial",
-    short: "Data",
+    name: "Data and mapping",
     summary:
-      "Make your data dependable and useful: pipelines that run without babysitting, and location data turned into decisions.",
-    typical: [
-      "Data pipelines",
-      "Geospatial analysis and mapping",
-      "Data quality checks",
-      "Documentation your team can follow",
-    ],
-    evidence: [{ label: "Site Selector", href: "#site-selector" }],
+      "When you’re deciding where to open a store or whom a service reaches, we bring records from different sources together, check for gaps and build maps your team can use.",
+    evidence: [{ label: siteSelector.name, href: `#${siteSelector.id}` }],
   },
   {
-    id: "agents",
-    name: "AI agents in everyday work",
-    short: "Teams",
+    name: "Team design and AI",
     summary:
-      "Help a team bring AI agents into daily work without losing control: clear workflows, roles, human review and handoffs.",
-    typical: [
-      "Workflow and role design",
-      "Human review points",
-      "Handoffs between people and agents",
-      "Practices teams can reuse",
-    ],
-    evidence: [{ label: "Agentic Organization Framework", href: "#method" }],
+      "We map out who does the work and who makes each decision. Then we test where an AI agent could help, like flagging unusual records for an analyst to investigate.",
+    evidence: [{ label: framework.name, href: "#method" }],
   },
 ];
+
+export const founderIntro =
+  "I wanted to build a studio around what happens after you close the app. Maybe you meet a friend, apply for a job you’re excited about or take a walk down a block you’d overlooked.";
 
 export const founder = [
   "I first sketched the idea for IRL with Friends with a pencil and paper. The mission was lofty: to foster authentic connections, in real life, by thoughtfully matching people to places, venues and events based on shared values, behaviors and purpose, while prioritizing privacy, trust, safety and the joy of social discovery.",
@@ -237,3 +103,4 @@ export const founder = [
   "I'm particularly interested in the relationship between humans and technology. What should we automate? What should we preserve? And how can we build technology that gives us more time and space to be human?",
 ];
 export const email = "hello@irllabs.studio";
+export const mapSource = "https://data.cityofnewyork.us/d/wmsu-5muw";

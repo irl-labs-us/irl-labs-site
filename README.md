@@ -33,7 +33,7 @@ Root wrangler.jsonc runs npm run build before Wrangler reads dist/, even when Cl
 
 ## Editing
 
-Edit the studio introduction, founder story, method, services, products and links in `src/content.ts`. The two-sentence introduction also supplies the page description. The `featured` projects alternate in colored bands. The Studio Journal opening uses a separate Brooklyn print in `src/components/BrooklynPrint.astro`, illustrated with [NYC Department of City Planning census blocks](https://data.cityofnewyork.us/d/wmsu-5muw). The Site Selector image in the lab uses the prototype’s overview with a local basemap rendered from NYC and US Census data. Keep the colored areas, preference controls and map credits visible. Omit names, rankings, scored streets and the legend from both the thumbnail and the enlarged view.
+Edit the studio introduction, founder story, method, services, products and links in `src/content.ts`. The two-sentence introduction also supplies the page description. The `featured` projects alternate in colored bands. The opening shows a close-up of the dark Site Selector map in `src/components/SiteSelectorMap.astro`. The lab shows the wider prototype with its preference controls. Both views use [NYC Department of City Planning census blocks](https://data.cityofnewyork.us/d/wmsu-5muw) and US Census data. Keep the map credits visible and omit names, rankings, scored streets and the legend, including when zoomed in.
 
 To add a project, update `featured`, the band colors in `src/pages/index.astro` and the screenshot and alt text in `src/components/AppSnapshot.astro`. Preserve anchor IDs and review the consulting links. Add new static pages to `public/sitemap.xml`.
 

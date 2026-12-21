@@ -14,6 +14,7 @@
 :root {
   --ink: var(--color-ink);
   --paper: var(--color-chalk);
+  --sage: #e1e9dc;
   --yellow: var(--color-sun);
   --accent: #ef5f38;
   --coral: var(--color-coral);
@@ -73,6 +74,9 @@ p {
 .primary {
   background: var(--yellow);
   color: var(--ink);
+}
+.sage {
+  background: var(--sage);
 }
 .salmon {
   background: var(--coral);
@@ -209,7 +213,7 @@ nav a,
   display: none;
 }
 
-/* Studio opening and Brooklyn print */
+/* Studio opening and Site Selector map */
 .opening {
   display: grid;
   grid-template-columns: 46% 49%;
@@ -321,27 +325,6 @@ h1 > span,
   position: relative;
   cursor: zoom-in;
   overflow: hidden;
-}
-.plate img {
-  aspect-ratio: 680/570;
-}
-.detail {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-.names {
-  font:
-    700 14px Menlo,
-    monospace;
-  letter-spacing: 2.5px;
-  text-anchor: middle;
-}
-.river {
-  font: italic 420 20px var(--serif);
-  fill: #fff;
 }
 figcaption {
   margin-top: 20px;
@@ -682,7 +665,6 @@ footer .textLink,
 
 /* Founder and contact */
 .letter {
-  border-top: 1.5px solid;
   grid-template-columns: 37% 54%;
 }
 .letterHeading h2 {
@@ -794,8 +776,7 @@ footer .logo {
   color: #d2d2cc;
   margin-right: auto;
 }
-.credits a,
-.source a {
+.credits a {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -836,29 +817,11 @@ dialog::backdrop {
   max-width: min(1200px, 90vw);
   max-height: 70dvh;
 }
-.viewerBody .plate {
-  width: min(88vw, 82dvh);
-  cursor: inherit;
-}
-.viewerBody .plate img {
-  width: 100%;
-}
-.source {
-  font-size: 13px;
-  margin-top: 10px;
-  max-width: min(88vw, 85dvh);
-}
-
 .viewerBody.magnified {
   cursor: zoom-out;
 }
-.viewerBody.magnified > img,
-.viewerBody.magnified .plate {
+.viewerBody.magnified > img {
   width: max(900px, 125vw);
-  max-width: none;
-  max-height: none;
-}
-.viewerBody.magnified .plate img {
   max-width: none;
   max-height: none;
 }
@@ -1085,7 +1048,7 @@ dialog::backdrop {
     right: 0;
     z-index: 5;
     display: none;
-    background: var(--paper);
+    background: var(--sage);
     border-block: 1px solid;
     font-size: 17px;
     gap: 0;
@@ -1351,9 +1314,6 @@ dialog::backdrop {
   }
   footer .textLink {
     font-size: 13px;
-  }
-  .viewerBody .plate {
-    width: min(85vw, 82dvh);
   }
   .viewerBody img {
     max-width: 85vw;

@@ -10,7 +10,7 @@ import {
   Minus,
 } from "@lucide/astro";
 import Layout from "../components/Layout.astro";
-import BrooklynPrint from "../components/BrooklynPrint.astro";
+import SiteSelectorMap from "../components/SiteSelectorMap.astro";
 import AppSnapshot from "../components/AppSnapshot.astro";
 import ContactForm from "../components/ContactForm.astro";
 import Contours from "../components/Contours.astro";
@@ -34,8 +34,8 @@ const [rolewise, friends] = featured;
   <a class="skip" href="#main">
     Skip to content
   </a>
-  <header class="frame" id="top">
-    <div class="mast">
+  <header class="sage" id="top">
+    <div class="frame mast">
       <a class="logo" href="#top">
         <img src="/icon.svg" class="mark" alt="" width="48" height="46" />
         IRL LABS
@@ -62,33 +62,37 @@ const [rolewise, friends] = featured;
     </div>
   </header>
   <main id="main">
-    <section class="opening frame">
-      <div class="lead">
-        <div class="geo mono">
-          <span class="spot"></span> Brooklyn, NY <span class="divider"></span>{" "}
-          40.70° N &nbsp;73.98° W
+    <section class="sage">
+      <div class="opening frame">
+        <div class="lead">
+          <div class="geo mono">
+            <span class="spot"></span> Brooklyn, NY{" "}
+            <span class="divider"></span> 40.70° N &nbsp;73.98° W
+          </div>
+          <h1>
+            <em>{company.positioningLead}</em>
+            <span>
+              {company.positioningTail}
+              <span class="period">.</span>
+            </span>
+          </h1>
+          <p class="intro">
+            {company.studio} <strong>{company.audience}</strong>{" "}
+            {company.approach}
+          </p>
+          <div class="calls">
+            <a class="button primary" href="#contact">
+              {company.primaryCta}{" "}
+              <ArrowRight class="icon" aria-hidden="true" />
+            </a>
+            <a class="lablink" href="#work">
+              {company.secondaryCta}{" "}
+              <ArrowDown class="icon" aria-hidden="true" />
+            </a>
+          </div>
         </div>
-        <h1>
-          <em>{company.positioningLead}</em>
-          <span>
-            {company.positioningTail}
-            <span class="period">.</span>
-          </span>
-        </h1>
-        <p class="intro">
-          {company.studio} <strong>{company.audience}</strong>{" "}
-          {company.approach}
-        </p>
-        <div class="calls">
-          <a class="button primary" href="#contact">
-            {company.primaryCta} <ArrowRight class="icon" aria-hidden="true" />
-          </a>
-          <a class="lablink" href="#work">
-            {company.secondaryCta} <ArrowDown class="icon" aria-hidden="true" />
-          </a>
-        </div>
+        <SiteSelectorMap />
       </div>
-      <BrooklynPrint />
     </section>
 
     <section id="method" class="dark">
@@ -226,18 +230,20 @@ const [rolewise, friends] = featured;
       </article>
     </section>
 
-    <section class="frame letter" id="story">
-      <div class="letterHeading">
-        <div class="mono tag">Angela Orthmeyer &nbsp; / &nbsp; Founder</div>
-        <h2>
-          Why I started <em>IRL Labs</em>
-        </h2>
-        <p>{founderIntro}</p>
-      </div>
-      <div class="letterText">
-        {founder.map((line) => (
-          <p>{line}</p>
-        ))}
+    <section class="sage" id="story">
+      <div class="frame letter">
+        <div class="letterHeading">
+          <div class="mono tag">Angela Orthmeyer &nbsp; / &nbsp; Founder</div>
+          <h2>
+            Why I started <em>IRL Labs</em>
+          </h2>
+          <p>{founderIntro}</p>
+        </div>
+        <div class="letterText">
+          {founder.map((line) => (
+            <p>{line}</p>
+          ))}
+        </div>
       </div>
     </section>
     <section id="contact" class="dark">
@@ -270,7 +276,7 @@ const [rolewise, friends] = featured;
         © {new Date().getFullYear()} {company.legal} &nbsp; · &nbsp;{" "}
         <a href="/privacy/">Privacy</a>
         <br />
-        Map drawn from{" "}
+        Map data includes{" "}
         <a href={mapSource} target="_blank" rel="noreferrer">
           NYC Department of City Planning census blocks
         </a>

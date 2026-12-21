@@ -1,0 +1,54 @@
+---
+import { Image } from "astro:assets";
+import { ArrowDown, Maximize } from "@lucide/astro";
+import overview from "../assets/brooklyn-overview.webp";
+import { siteSelector } from "../content";
+---
+
+<figure class="study">
+  <div class="print">
+    <button
+      type="button"
+      class="plate snapshot"
+      data-title="Site Selector overview"
+      data-full={overview.src}
+      aria-label="Enlarge the Site Selector overview"
+      aria-haspopup="dialog"
+      aria-controls="viewer"
+    >
+      <Image
+        src={overview}
+        alt="Dark map of Brooklyn with green, gold and purple highlights showing areas to explore"
+        widths={[440, 640, 860, 1200, overview.width]}
+        sizes="(max-width: 760px) 90vw, min(45vw, 750px)"
+        quality={84}
+        priority
+      />
+    </button>
+    <i></i>
+    <i></i>
+    <i></i>
+    <i></i>
+  </div>
+  <figcaption>
+    <div class="plateTitle">
+      <a class="captionTitle" href={`#${siteSelector.id}`}>
+        {siteSelector.name} <ArrowDown class="icon" aria-hidden="true" />
+      </a>
+      <button
+        class="enlarge"
+        type="button"
+        aria-haspopup="dialog"
+        aria-controls="viewer"
+      >
+        Map detail <Maximize class="icon" aria-hidden="true" />
+      </button>
+    </div>
+    <p>
+      {siteSelector.caption}{" "}
+      <a class="by" href="#story" aria-label="Angela, founder of IRL Labs">
+        — Angela
+      </a>
+    </p>
+  </figcaption>
+</figure>

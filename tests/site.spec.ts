@@ -91,7 +91,17 @@ test("the opening links to the prototype and founder on desktop and mobile", asy
   page,
 }) => {
   const opening = page.locator(".opening");
-  await expect(opening.getByRole("img")).toBeVisible();
+  await expect(
+    opening.getByRole("img", { name: /Dark map of Brooklyn/ }),
+  ).toBeVisible();
+  const detail = opening.getByRole("button", { name: "Map detail" });
+  await detail.click();
+  const overview = page.getByRole("dialog", { name: "Site Selector overview" });
+  await expect(
+    overview.getByRole("img", { name: /Dark map of Brooklyn/ }),
+  ).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(detail).toBeFocused();
   await page.locator(".mast .logo").hover();
   await expect(page.locator(".mast .mark")).toHaveCSS("transform", "none");
   await expect(opening.locator("strong")).toHaveText(

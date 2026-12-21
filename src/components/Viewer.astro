@@ -1,6 +1,5 @@
 ---
 import { X } from "@lucide/astro";
-import { mapSource } from "../content";
 ---
 
 <dialog id="viewer" aria-labelledby="viewer-title">
@@ -21,13 +20,6 @@ import { mapSource } from "../content";
   <button type="button" class="zoomControl" aria-pressed="false">
     Zoom in
   </button>
-  <p class="source" hidden>
-    Illustration using{" "}
-    <a href={mapSource} rel="noreferrer" target="_blank">
-      NYC Department of City Planning census blocks
-    </a>
-    . The circles are decorative.
-  </p>
 </dialog>
 
 <script>
@@ -35,7 +27,6 @@ import { mapSource } from "../content";
   const frame = viewer.querySelector<HTMLElement>(".viewerBody")!;
   const zoom = viewer.querySelector<HTMLButtonElement>(".zoomControl")!;
   const label = viewer.querySelector<HTMLElement>("#viewer-title")!;
-  const source = viewer.querySelector<HTMLElement>(".source")!;
 
   function scaleView(expanded: boolean) {
     zoom.setAttribute("aria-pressed", String(expanded));
@@ -69,16 +60,7 @@ import { mapSource } from "../content";
       image.src = preview.dataset.full!;
       label.textContent = preview.dataset.title!;
       frame.classList.toggle("portrait", preview.classList.contains("friends"));
-      const overlay = preview.closest(".print")?.querySelector("svg.detail");
-      source.hidden = !overlay;
-      if (overlay) {
-        const plate = document.createElement("div");
-        plate.className = "plate";
-        plate.append(image, overlay.cloneNode(true));
-        frame.replaceChildren(plate);
-      } else {
-        frame.replaceChildren(image);
-      }
+      frame.replaceChildren(image);
       trigger.focus({ preventScroll: true });
       viewer.showModal();
       scaleView(false);

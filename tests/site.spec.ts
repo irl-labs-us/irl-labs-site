@@ -71,6 +71,28 @@ for (const width of [375, 390, 768, 1024, 1280, 1440]) {
     }
   });
 }
+test("the opening links to the prototype and founder on desktop and mobile", async ({
+  page,
+}) => {
+  const opening = page.locator("#top");
+  await expect(opening.getByRole("img")).toBeVisible();
+  await expect(opening.locator("strong")).toHaveText(
+    "mission-driven founders and small teams.",
+  );
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+    "content",
+    await opening.locator("p").first().innerText(),
+  );
+  await page.getByRole("link", { name: "About Angela" }).click();
+  await expect(page).toHaveURL(/#story$/);
+  await expect(page.locator("#story")).toBeInViewport();
+  await page.setViewportSize({ width: 375, height: 812 });
+  await opening.getByRole("link", { name: "Site Selector" }).click();
+  await expect(page.locator("#site-selector")).toBeInViewport();
+  await opening.getByRole("link", { name: /Angela, founder/ }).click();
+  await expect(page.locator("#story")).toBeInViewport();
+});
+
 for (const path of ["/", "/privacy/", "/missing-page/"])
   test(`axe ${path}`, async ({ page }) => {
     await page.goto(path);

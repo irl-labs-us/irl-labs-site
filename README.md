@@ -33,7 +33,9 @@ Root wrangler.jsonc runs npm run build before Wrangler reads dist/, even when Cl
 
 ## Editing
 
-Edit company, founder paragraphs, audiences, method, services, products and destination links in src/content.ts. Section markup and remaining labels live in src/pages/index.astro. The first two portfolio entries are alternating bands and the third is the smaller prototype. To add a band, extend ProjectId, add an entry before the prototype, extend bands, update the featured slice, prototype index and number, then add an explicit image and alt branch in AppSnapshot.astro. Preserve anchor IDs and update service evidence. Add new static pages to public/sitemap.xml.
+Edit the studio introduction, founder story, method, services, products and links in `src/content.ts`. The two-sentence introduction also supplies the page description. The `featured` projects alternate in colored bands. The `siteSelector` prototype appears both in the opening and in the lab. Keep the visible map credits in sync with the original when changing the crop.
+
+To add a project, update `featured`, the band colors in `src/pages/index.astro` and the screenshot and alt text in `src/components/AppSnapshot.astro`. Preserve anchor IDs and review the consulting links. Add new static pages to `public/sitemap.xml`.
 
 Replace approved originals in src/assets and update src/components/AppSnapshot.astro. Keep aspect ratios, check full-size dialogs and inspect new preview widths. Archivo is bundled locally with its license. Theme tokens live in src/style.css. Review public/social.png when the headline changes. Shared inquiry categories and limits live in worker/src/schema.ts. Keep the public email in content, privacy page, tests and Worker sender consistent.
 

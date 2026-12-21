@@ -1,9 +1,17 @@
 ---
-import { ArrowUpRight, ArrowDown, ArrowRight } from "@lucide/astro";
+import { Image } from "astro:assets";
+import {
+  ArrowUpRight,
+  ArrowDown,
+  ArrowDownRight,
+  ArrowRight,
+} from "@lucide/astro";
+import brooklyn from "../assets/brooklyn.webp";
 import {
   company,
-  fit,
-  portfolio,
+  featured,
+  siteSelector,
+  founderIntro,
   framework,
   services,
   founder,
@@ -11,10 +19,6 @@ import {
 import ContactForm from "../components/ContactForm.astro";
 import AppSnapshot from "../components/AppSnapshot.astro";
 import Layout from "../components/Layout.astro";
-const featured = portfolio.slice(0, 2);
-const dev = portfolio[2];
-const aof = framework.project;
-
 const bands = {
   rolewise: { bg: "bg-sun", link: "hover:bg-ink hover:text-sun" },
   irl: { bg: "bg-coral", link: "hover:bg-ink hover:text-coral" },
@@ -26,8 +30,11 @@ const bands = {
     Skip to content
   </a>
   <div class="min-h-full bg-chalk font-sans text-ink">
-    <header class="flex items-center justify-between gap-6 px-5 py-5 sm:px-10">
-      <a href="#top" class="wide text-[18px] font-extrabold tracking-tight">
+    <header class="flex items-center justify-between gap-4 px-5 py-5 md:px-[3.45vw] md:py-[22px]">
+      <a
+        href="#top"
+        class="wide text-[18px] font-extrabold tracking-[-0.04em] md:text-xl"
+      >
         IRL LABS
       </a>
       <nav class="hidden items-center gap-8 text-[14px] font-medium md:flex">
@@ -40,8 +47,8 @@ const bands = {
         <a href="#work" class="hover:underline">
           Lab
         </a>
-        <a href="#contact" class="hover:underline">
-          Investors
+        <a href="#story" class="hover:underline">
+          About Angela
         </a>
       </nav>
       <a
@@ -53,275 +60,207 @@ const bands = {
     </header>
 
     <main id="main">
-      <section id="top" class="px-5 pb-14 pt-10 sm:px-10 md:pt-16">
-        <h1 class="font-extrabold">
-          <span class="block text-[26px] leading-tight tracking-tight sm:text-[36px] lg:text-[44px]">
-            {company.positioningLead}
-          </span>
-          <span class="condensed mt-2 block text-[min(15.38vw,60px)] uppercase leading-[0.86] tracking-[-0.01em] sm:text-[88px] lg:text-[112px]">
+      <section
+        id="top"
+        class="px-5 pt-9 pb-11 md:px-[3.45vw] md:pt-[4vw] md:pb-[4.9vw]"
+      >
+        <h1 class="text-[clamp(25px,6.8vw,37px)] leading-[1.12] font-extrabold tracking-[-0.04em] md:text-[3.05vw]">
+          {company.positioningLead}
+          <span class="condensed mt-1.5 block text-[15.26vw] leading-[0.9] tracking-[-0.013em] uppercase md:mt-[0.22vw] md:text-[7.94vw] md:leading-[0.94]">
             {company.positioningTail}
           </span>
         </h1>
-        <div class="mt-12 grid gap-10 border-t-2 border-ink pt-8 md:grid-cols-12">
-          <div class="md:col-span-6">
-            <p class="text-[19px] leading-relaxed sm:text-[21px]">
-              {company.intro}
+        <div class="studio-columns mt-8 border-t-2 border-ink pt-6 md:mt-[2.85vw] md:pt-[2.55vw]">
+          <div>
+            <p class="text-[clamp(19px,4.95vw,26px)] leading-[1.45] tracking-[-0.022em] text-pretty lg:text-[clamp(20px,1.87vw,34px)] lg:leading-[1.4]">
+              {company.studio} <strong>{company.audience}</strong>{" "}
+              {company.approach}
             </p>
-            <p class="mt-4 text-[16px] leading-relaxed text-ink-soft">
+            <p class="mt-[18px] max-w-[28em] text-[clamp(16px,1.28vw,21px)] tracking-[-0.01em] text-ink-soft lg:mt-[1.6vw]">
               {company.hybrid}
             </p>
-            <div class="mt-8 flex flex-wrap gap-3">
+            <div class="mt-[22px] flex flex-wrap items-center gap-x-[5.2vw] gap-y-2 text-[clamp(13px,3.8vw,16px)] font-semibold sm:gap-x-6 lg:mt-[2vw]">
               <a
                 href="#contact"
-                class="inline-flex items-center gap-2 whitespace-nowrap bg-sun px-6 py-4 text-[16px] font-bold transition-colors duration-150 ease-out hover:bg-ink hover:text-sun"
+                class="inline-flex items-center gap-2 bg-sun px-[4vw] py-3.5 font-bold whitespace-nowrap transition-colors hover:bg-ink hover:text-sun sm:gap-3 sm:px-5 sm:py-4"
               >
-                {company.primaryCta} <ArrowRight size={18} />
+                {company.primaryCta} <ArrowRight size="1.2em" />
               </a>
               <a
                 href="#work"
-                class="inline-flex items-center gap-2 whitespace-nowrap border-2 border-ink px-6 py-4 text-[16px] font-bold transition-colors duration-150 ease-out hover:bg-ink hover:text-chalk"
+                class="inline-flex items-center gap-1.5 py-3 whitespace-nowrap underline-offset-4 hover:underline"
               >
-                {company.secondaryCta} <ArrowDown size={18} />
+                {company.secondaryCta} <ArrowDown size="1.2em" />
               </a>
             </div>
           </div>
-          <div class="md:col-span-5 md:col-start-8">
-            <h2 class="text-[15px] font-semibold">Who we work with</h2>
-            <ul class="mt-3">
-              {fit.map((f) => (
-                <li class="border-b border-ink/20 py-3">
-                  <p class="text-[17px] font-extrabold tracking-tight">
-                    {f.title}
-                  </p>
-                  <p class="mt-1 text-[14.5px] leading-relaxed text-ink-soft">
-                    {f.body}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* Method: the framework as the engine */}
-      <section id="method" class="band-dark bg-ink text-chalk">
-        <div class="px-5 py-16 sm:px-10 md:py-24">
-          <div class="grid gap-10 lg:grid-cols-12 [&>*]:min-w-0">
-            <div class="lg:col-span-7">
-              <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-[14px] font-semibold">
-                <span class="border-2 border-chalk px-2 py-0.5">
-                  {aof.status}
-                </span>
-                <span class="opacity-80">
-                  The engine behind all three areas
-                </span>
-              </div>
-              <h2
-                lang="en"
-                class="condensed mt-6 hyphens-auto break-words text-[52px] font-extrabold uppercase leading-[0.88] sm:text-[104px]"
-              >
-                Agentic Organization Framework
-              </h2>
+          <figure>
+            <div class="relative aspect-[1.67] overflow-hidden bg-ink lg:aspect-[2.13]">
+              <Image
+                src={brooklyn}
+                alt="Detail of the Site Selector map highlighting potential locations in Brooklyn"
+                class="absolute -top-[18%] -left-[44%] h-auto w-[153%] max-w-none lg:-top-[30%]"
+                priority
+              />
+              <small class="absolute right-0 bottom-0 bg-ink/85 px-1.5 py-0.5 text-[9px] text-chalk sm:text-[10px]">
+                Leaflet | NYC DOT · DCP · DOF · DOHMH · US Census · Overture
+              </small>
             </div>
-            <div class="flex flex-col justify-end lg:col-span-5">
-              <p class="text-[19px] leading-relaxed">{framework.summary}</p>
-              <p class="mt-5 border-l-4 border-sun pl-4 text-[15.5px] leading-relaxed text-chalk/85">
-                {framework.aiNote}
-              </p>
-            </div>
-          </div>
-
-          <ol class="mt-14 grid gap-px border-2 border-chalk/80 bg-chalk/80 sm:grid-cols-2 lg:grid-cols-4">
-            {framework.stages.map((s, i) => (
-              <li class="flex flex-col bg-ink p-5 sm:p-6">
-                <span class="wide text-[36px] font-black leading-none text-sun">
-                  {i + 1}
-                </span>
-                <span class="mt-4 text-[20px] font-extrabold leading-tight tracking-tight">
-                  {s.name}
-                </span>
-                <span class="mt-2 text-[14.5px] leading-relaxed text-chalk/75">
-                  {s.body}
-                </span>
-              </li>
-            ))}
-            <li class="flex flex-col bg-sun p-5 text-ink sm:p-6">
-              <span class="text-[14px] font-semibold">{aof.kind}</span>
-              <span class="mt-2 text-[15px] leading-relaxed">
-                {framework.statusNote}
-              </span>
+            <figcaption class="mt-3 grid items-baseline gap-x-[1.55vw] gap-y-1 leading-[1.4] sm:grid-cols-[auto_1fr] lg:mt-[1.1vw]">
               <a
-                href={framework.href}
-                target="_blank"
-                rel="noreferrer"
-                class="mt-auto inline-flex items-center gap-1.5 self-start whitespace-nowrap border-2 border-ink px-4 py-2.5 pt-2.5 text-[14px] font-bold transition-colors duration-150 ease-out hover:bg-ink hover:text-sun"
+                href={`#${siteSelector.id}`}
+                class="inline-flex items-center gap-1 justify-self-start text-[15px] font-bold underline-offset-4 hover:underline"
               >
-                GitHub <ArrowUpRight size={16} />
+                {siteSelector.name} <ArrowDownRight size={18} />
               </a>
-            </li>
-          </ol>
-
-          <div class="mt-10 grid gap-10 lg:grid-cols-12 lg:items-center [&>*]:min-w-0">
-            <div class="lg:col-span-6">
-              <AppSnapshot id="aof" />
-            </div>
-            <div class="border-l-4 border-sun pl-5 lg:col-span-5 lg:col-start-8">
-              <p class="text-[14px] font-bold uppercase">
-                Not only for software teams
+              <p class="text-[clamp(15px,1.14vw,20px)] text-pretty text-ink-soft">
+                {siteSelector.caption}{" "}
+                <a
+                  href="#story"
+                  class="whitespace-nowrap underline decoration-ink/40 underline-offset-4 hover:decoration-ink"
+                >
+                  — Angela, founder
+                </a>
               </p>
-              <p class="mt-2 text-[16px] leading-relaxed text-chalk/85">
-                {framework.beyondSoftware}
-              </p>
-            </div>
-          </div>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
-      {/* How we work with clients */}
-      <section id="services" class="px-5 pt-16 sm:px-10 md:pt-24">
-        <div class="flex flex-wrap items-baseline justify-between gap-4">
-          <h2 class="text-[15px] font-semibold">How we work with clients</h2>
+      <section
+        id="method"
+        class="studio-columns bg-ink px-5 py-11 text-chalk md:px-[3.45vw] lg:pt-[4.5vw] lg:pb-[5vw]"
+      >
+        <div>
+          <p class="font-bold text-sun">How we work</p>
+          <h2 class="condensed mt-3 max-w-[8.4em] text-[clamp(46px,12vw,74px)] leading-[0.94] font-extrabold tracking-[-0.013em] text-balance uppercase lg:mt-[1vw] lg:text-[5.25vw]">
+            {framework.headline}
+          </h2>
         </div>
-        <div class="mt-4 grid border-t-2 border-ink md:grid-cols-3">
-          {services.map((s, i) => (
-            <article
-              class={`grid min-w-0 grid-rows-subgrid row-span-4 gap-y-0 border-b-2 border-ink py-8 md:border-b-0 md:px-6 md:first:pl-0 md:last:pr-0 ${i > 0 ? "md:border-l-2" : ""}`}
-            >
-              <h3
-                lang="en"
-                class="condensed hyphens-auto break-words text-[44px] font-extrabold uppercase leading-[0.9] sm:text-[56px] md:text-[min(4vw,56px)]"
-              >
-                {s.name}
-              </h3>
-              <p class="mt-5 text-[17px] leading-relaxed">{s.summary}</p>
-              <div class="mt-6 flex flex-wrap gap-2">
-                {s.typical.map((t) => (
-                  <span class="bg-ink px-2.5 py-1 text-[13px] font-semibold text-chalk">
-                    {t}
-                  </span>
+        <div>
+          <p class="text-[clamp(18px,1.49vw,32px)] tracking-[-0.016em] text-pretty">
+            {framework.summary}
+          </p>
+          <a
+            href={framework.href}
+            target="_blank"
+            rel="noreferrer"
+            class="mt-5 inline-flex items-center gap-1.5 border-b border-chalk/70 pb-0.5 text-[clamp(13px,3.4vw,16px)] font-semibold hover:text-sun lg:mt-[1.8vw]"
+          >
+            Our open-source {framework.name}{" "}
+            <ArrowUpRight size="1.2em" class="shrink-0" />
+          </a>
+        </div>
+      </section>
+
+      <section id="services" class="px-5 py-12 md:px-[3.45vw] lg:py-16">
+        <h2 class="mb-5 font-bold">Consulting</h2>
+        {services.map((service) => (
+          <article class="studio-columns border-t border-ink/40 py-7 first-of-type:border-t-2 first-of-type:border-ink">
+            <h3 class="max-w-[18ch] text-[clamp(28px,2.8vw,48px)] leading-[1.05] font-bold tracking-[-0.035em] text-balance">
+              {service.name}
+            </h3>
+            <div>
+              <p class="max-w-[58ch] text-[17px] leading-relaxed text-pretty">
+                {service.summary}
+              </p>
+              <div class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+                {service.evidence.map((link) => (
+                  <a
+                    href={link.href}
+                    class="inline-flex items-center gap-1 text-[15px] font-semibold underline underline-offset-4 hover:decoration-2"
+                  >
+                    {link.label}
+                    {link.href === "#method" ? (
+                      <ArrowUpRight size={16} />
+                    ) : (
+                      <ArrowDownRight size={16} />
+                    )}
+                  </a>
                 ))}
               </div>
-              <p class="mt-auto pt-6 text-[14px]">
-                <span class="font-semibold">See it → </span>
-                {s.evidence.map((e, j) => (
-                  <Fragment>
-                    {j > 0 && ", "}
-                    <a href={e.href} class="underline underline-offset-4">
-                      {e.label}
-                    </a>
-                  </Fragment>
-                ))}
-              </p>
-            </article>
-          ))}
-        </div>
+            </div>
+          </article>
+        ))}
       </section>
 
-      {/* Work bands */}
       <section id="work">
-        <div class="px-5 pb-6 pt-16 sm:px-10">
-          <h2 class="text-[15px] font-semibold">Inside the lab</h2>
-          <div class="grid gap-5 sm:grid-cols-2 mt-5 text-lg leading-relaxed">
-            <p>
-              <span class="block text-sm font-medium mb-2">
-                Product idea · Real-life connection
-              </span>
-              {company.connection}
-            </p>
-            <p>
-              <span class="block text-sm font-medium mb-2">
-                Essay idea · Attention at work
-              </span>
-              {company.attention}
-            </p>
-          </div>
-        </div>
+        <h2 class="bg-sun px-5 pt-10 font-bold md:px-[3.45vw]">
+          Inside the lab
+        </h2>
         {featured.map((p, i) => {
-          const band = bands[p.id as keyof typeof bands];
+          const band = bands[p.id];
           const flip = i % 2 === 1;
           return (
-            <article id={p.id} class={`${band.bg} text-ink`}>
-              <div class="grid gap-10 px-5 py-14 sm:px-10 md:py-20 lg:grid-cols-12 lg:items-center [&>*]:min-w-0">
-                <div
-                  class={`lg:col-span-6 ${flip ? "lg:order-2 lg:col-start-7" : ""}`}
-                >
-                  <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-[14px] font-semibold">
-                    <span class="wide text-[44px] font-black leading-none">
-                      {i + 1}
-                    </span>
-                    <span class="border-2 border-ink px-2 py-0.5">
-                      {p.status}
-                    </span>
-                    <span class="opacity-80">{p.kind}</span>
-                  </div>
-                  <h2
-                    lang="en"
-                    class="condensed mt-6 hyphens-auto break-words text-[44px] font-extrabold uppercase leading-[0.9] sm:text-[96px]"
-                  >
+            <article id={p.id} class={band.bg}>
+              <div
+                class:list={[
+                  "studio-columns items-center px-5 pb-14 md:px-[3.45vw] lg:pb-20",
+                  flip ? "pt-14 lg:pt-20" : "pt-8",
+                ]}
+              >
+                <div class:list={[flip && "md:order-2"]}>
+                  <h3 class="condensed text-[clamp(50px,10vw,80px)] leading-[0.9] font-extrabold uppercase md:text-[min(6.6vw,110px)]">
                     {p.name}
-                  </h2>
-                  <p class="mt-5 text-[22px] font-semibold leading-snug sm:text-[26px]">
+                  </h3>
+                  <p class="mt-5 text-[clamp(22px,2vw,32px)] leading-snug font-semibold tracking-tight text-balance">
                     {p.tagline}
                   </p>
-                  <p class="mt-4 max-w-xl text-[16px] leading-relaxed opacity-85">
+                  <p class="mt-4 max-w-xl text-[17px] leading-relaxed text-pretty">
                     {p.description}
                   </p>
-                  <p class="mt-6 text-[15px]">
-                    <span class="font-semibold">Proves → </span>
-                    {p.demonstrates}
-                  </p>
-                  <div class="mt-8 flex flex-wrap gap-3">
-                    {p.links.map((l) => (
+                  <div class="mt-7 flex flex-wrap items-center gap-3">
+                    {p.links.map((link) => (
                       <a
-                        href={l.href}
+                        href={link.href}
                         target="_blank"
                         rel="noreferrer"
-                        class={`inline-flex items-center gap-1.5 whitespace-nowrap border-2 border-ink px-4 py-2.5 text-[14px] font-bold transition-colors duration-150 ease-out ${band.link}`}
+                        class:list={[
+                          "inline-flex items-center gap-1.5 border-2 border-ink px-4 py-2.5 text-[14px] font-bold whitespace-nowrap transition-colors",
+                          band.link,
+                        ]}
                       >
-                        {l.label} <ArrowUpRight size={16} />
+                        {link.label} <ArrowUpRight size={16} />
                       </a>
                     ))}
+                    {p.status && (
+                      <span class="text-sm font-medium">{p.status}</span>
+                    )}
                   </div>
                 </div>
-                <div
-                  class={`lg:col-span-5 ${flip ? "lg:order-1 lg:col-start-1" : "lg:col-start-8"}`}
-                >
-                  <AppSnapshot id={p.id} />
-                </div>
+                <AppSnapshot id={p.id} />
               </div>
             </article>
           );
         })}
 
-        {/* Site Selector: a smaller, clearly unfinished block */}
-        <article id={dev.id} class="bg-fog">
-          <div class="grid gap-8 px-5 py-12 sm:px-10 md:grid-cols-12 md:items-center [&>*]:min-w-0">
-            <div class="md:col-span-6">
-              <div class="flex flex-wrap items-center gap-3 text-[14px] font-semibold">
-                <span class="wide text-[28px] font-black leading-none">3</span>
-                <span class="bg-ink px-2.5 py-1 text-chalk">{dev.status}</span>
-                <span class="text-ink-soft">Owner testing pending</span>
-              </div>
-              <h2 class="condensed mt-4 text-[48px] font-extrabold uppercase leading-[0.9] sm:text-[60px]">
-                {dev.name}
-              </h2>
-              <p class="mt-3 text-[19px] font-semibold">{dev.tagline}</p>
-              <p class="mt-3 max-w-lg text-[15px] leading-relaxed text-ink-soft">
-                {dev.description}
-              </p>
+        <article
+          id={siteSelector.id}
+          class="studio-columns items-center bg-fog px-5 py-12 md:px-[3.45vw]"
+        >
+          <div>
+            <h3 class="condensed text-[clamp(46px,5vw,78px)] leading-[0.9] font-extrabold uppercase">
+              {siteSelector.name}
+            </h3>
+            <p class="mt-4 text-[22px] font-semibold tracking-tight text-balance">
+              {siteSelector.tagline}
+            </p>
+            <p class="mt-3 max-w-xl text-[17px] leading-relaxed text-pretty">
+              {siteSelector.description}
+            </p>
+            <div class="mt-6 flex flex-wrap items-baseline gap-4 text-sm">
               <a
-                href={dev.links[0].href}
+                href={siteSelector.href}
                 target="_blank"
                 rel="noreferrer"
-                class="mt-6 inline-flex items-center gap-1.5 whitespace-nowrap border-b-2 border-ink pb-0.5 text-[14px] font-bold"
+                class="inline-flex items-center gap-1.5 border-b-2 border-ink pb-0.5 font-bold"
               >
-                {dev.links[0].label} <ArrowUpRight size={16} />
+                Source on GitHub <ArrowUpRight size={16} />
               </a>
-            </div>
-            <div class="md:col-span-5 md:col-start-8">
-              <AppSnapshot id={dev.id} />
+              <span>{siteSelector.status}</span>
             </div>
           </div>
+          <AppSnapshot id={siteSelector.id} />
         </article>
       </section>
 
@@ -334,11 +273,13 @@ const bands = {
           <div class="md:col-span-4">
             <h2
               id="story-title"
-              class="condensed text-6xl uppercase font-extrabold"
+              class="condensed text-[clamp(44px,4.5vw,64px)] leading-[0.95] font-extrabold text-balance uppercase"
             >
               Why I started IRL Labs
             </h2>
-            <p class="mt-4 text-sm">Angela Orthmeyer, Founder</p>
+            <p class="mt-5 text-[17px] leading-relaxed text-pretty text-ink-soft">
+              {founderIntro}
+            </p>
           </div>
           <div class="max-w-[66ch] space-y-5 text-[17px] leading-relaxed md:col-span-8">
             {founder.map((line) => (
@@ -352,7 +293,7 @@ const bands = {
       <section id="contact" class="bg-ink text-chalk">
         <div class="grid gap-12 px-5 py-16 sm:px-10 md:py-24 lg:grid-cols-12">
           <div class="lg:col-span-5">
-            <h2 class="condensed text-[64px] font-extrabold uppercase leading-[0.88] text-sun sm:text-[96px]">
+            <h2 class="condensed text-[min(16vw,96px)] font-extrabold uppercase leading-[0.88] text-sun lg:text-[min(7.3vw,96px)]">
               Discuss a project
             </h2>
             <p class="mt-6 max-w-md text-[17px] leading-relaxed text-chalk/80">
@@ -405,3 +346,28 @@ const bands = {
     </footer>
   </div>
 </Layout>
+
+<style>
+  .studio-columns {
+    display: grid;
+    row-gap: 1.5rem;
+  }
+  #top .studio-columns {
+    row-gap: 2.25rem;
+  }
+  #services .studio-columns {
+    row-gap: 1rem;
+  }
+  @media (min-width: 48rem) {
+    .studio-columns {
+      grid-template-columns: 45.8% 46.7%;
+      justify-content: space-between;
+    }
+  }
+  @media (width < 64rem) {
+    #top .studio-columns,
+    #method {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,208 @@
+---
+import Layout from "../../components/Layout.astro";
+import { Content } from "../../data/shortlist-review.md";
+import { ArrowLeft, ArrowRight, Download, Printer, Copy } from "@lucide/astro";
+import "../../journal.css";
+---
+
+<Layout
+  title="Shortlist sample review | IRL Labs"
+  description="An example of a launch readiness review with evidence, a scoped fix and a copyable task. Shortlist is fictional."
+>
+  <a class="skip" href="#main">
+    Skip to content
+  </a>
+  <header class="frame mast">
+    <a class="logo" href="/">
+      <img src="/icon.svg" class="mark" alt="" width="48" height="46" />
+      IRL LABS
+    </a>
+    <a class="lablink" href="/assessment/">
+      <ArrowLeft class="icon" aria-hidden="true" />
+      Reviews
+    </a>
+  </header>
+  <main id="main">
+    <div class="frame report">
+      <aside>
+        <div class="mono tag">Sample report</div>
+        <div class="tools">
+          <a download href="/downloads/shortlist-review.md" class="textLink">
+            Download Markdown <Download class="icon" aria-hidden="true" />
+          </a>
+          <button id="print" type="button" class="textLink" hidden>
+            Print report <Printer class="icon" aria-hidden="true" />
+          </button>
+          <a class="textLink" href="#try-this-with-your-coding-agent">
+            Jump to the prompt <ArrowRight class="icon" aria-hidden="true" />
+          </a>
+        </div>
+      </aside>
+      <article>
+        <Content />
+        <div id="copy-tools" hidden>
+          <button type="button" class="button dark">
+            Copy agent prompt <Copy class="icon" aria-hidden="true" />
+          </button>
+          <span role="status"></span>
+        </div>
+      </article>
+    </div>
+    <section class="yellow">
+      <div class="frame next">
+        <a class="textLink" href="/assessment/#request">
+          Check review availability{" "}
+          <ArrowRight class="icon" aria-hidden="true" />
+        </a>
+        <a class="textLink" href="/#shortlist-discussion">
+          Discuss this finding <ArrowRight class="icon" aria-hidden="true" />
+        </a>
+      </div>
+    </section>
+  </main>
+</Layout>
+<script>
+  const print = document.querySelector<HTMLButtonElement>("#print")!;
+  print.hidden = false;
+  print.onclick = () => window.print();
+  const prompt = document.querySelector("article blockquote");
+  const tools = document.querySelector<HTMLElement>("#copy-tools")!;
+  if (prompt && navigator.clipboard) {
+    prompt.after(tools);
+    tools.hidden = false;
+    tools.querySelector("button")!.onclick = async () => {
+      const status = tools.querySelector("span")!;
+      try {
+        await navigator.clipboard.writeText(prompt.textContent!.trim());
+        status.textContent = "Prompt copied";
+      } catch {
+        status.textContent = "Select the prompt above and copy it manually.";
+      }
+    };
+  }
+</script>
+<style>
+  .report {
+    display: grid;
+    grid-template-columns: 25% 68%;
+    justify-content: space-between;
+    max-width: 1240px;
+    padding-block: clamp(35px, 5vw, 85px);
+  }
+  .tools,
+  .next,
+  #copy-tools:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: center;
+  }
+  .tools {
+    align-items: start;
+    flex-direction: column;
+    margin-top: 24px;
+  }
+  article {
+    max-width: 44em;
+    font-size: clamp(17px, 1.35vw, 22px);
+    line-height: 1.5;
+  }
+  article :global(h1),
+  article :global(h2),
+  article :global(h3) {
+    font-weight: 750;
+    letter-spacing: -0.045em;
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+  article :global(h1) {
+    font-size: clamp(43px, 5vw, 82px);
+  }
+  article :global(h1 + p) {
+    font-size: 15px;
+  }
+  article :global(h2) {
+    font: 410 italic clamp(30px, 3.25vw, 54px)/1.1 var(--serif);
+    margin-top: 36px;
+    border-top: 1.5px solid;
+    padding-top: 23px;
+  }
+  article :global(h3) {
+    margin-top: 36px;
+    font-size: clamp(25px, 2.35vw, 38px);
+  }
+  article :global(p),
+  article :global(li) {
+    margin-top: 14px;
+  }
+  article :global(blockquote) {
+    background: var(--sage);
+    margin-top: 18px;
+    padding: clamp(18px, 2.3vw, 36px);
+  }
+  article :global(blockquote p) {
+    margin: 0;
+  }
+  #copy-tools {
+    margin-top: 15px;
+  }
+  .next {
+    padding-block: 38px;
+    justify-content: space-between;
+  }
+  @media (max-width: 760px) {
+    .report {
+      display: block;
+    }
+    .tools {
+      flex-direction: row;
+      margin: 16px 0 32px;
+    }
+    .tools .textLink {
+      font-size: 14px;
+    }
+  }
+  @media print {
+    .mast,
+    aside,
+    #copy-tools:not([hidden]),
+    .yellow,
+    .skip {
+      display: none;
+    }
+    .report {
+      display: block;
+      width: auto;
+      padding: 0;
+    }
+    article {
+      max-width: none;
+      font-size: 10.5pt;
+      line-height: 1.28;
+    }
+    article :global(h1) {
+      font-size: 23pt;
+    }
+    article :global(h1 + p) {
+      font-size: 9pt;
+    }
+    article :global(h2),
+    article :global(h3) {
+      margin-top: 12pt;
+      padding: 0;
+      border: none;
+      font-size: 15pt;
+      break-after: avoid;
+    }
+    article :global(p),
+    article :global(li) {
+      margin-top: 6pt;
+    }
+    article :global(blockquote) {
+      margin-top: 6pt;
+      padding: 0 10pt;
+      border-left: 2pt solid;
+      break-inside: avoid;
+    }
+  }
+</style>

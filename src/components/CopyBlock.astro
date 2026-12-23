@@ -1,0 +1,87 @@
+---
+import { Copy } from "@lucide/astro";
+
+interface Props {
+  label: string;
+  value: string;
+  prompt?: boolean;
+}
+const { label, value, prompt = false } = Astro.props;
+---
+
+<div class:list={["snippet", { prompt }]} data-snippet>
+  {prompt ? <p>{value}</p> : <pre><code>{value}</code></pre>}
+  <div class="toolbar">
+    <button hidden type="button" aria-label={`Copy ${label}`}>
+      <Copy class="icon" aria-hidden="true" /> Copy
+    </button>
+    <span role="status"></span>
+  </div>
+</div>
+
+<script>
+  for (const block of document.querySelectorAll("[data-snippet]")) {
+    const button = block.querySelector("button");
+    const status = block.querySelector("span");
+    const text = block.querySelector("code, p")?.textContent;
+    if (!button || !status || !text || !navigator.clipboard) continue;
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = "Copied";
+      } catch {
+        status.textContent = "Select the text above to copy it manually.";
+      }
+    });
+  }
+</script>
+
+<style>
+  .snippet {
+    margin-top: 16px;
+    padding: clamp(16px, 2vw, 25px);
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .prompt {
+    background: var(--sage);
+    color: var(--ink);
+    font: 410 clamp(21px, 2vw, 28px)/1.22 var(--serif);
+  }
+  pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font:
+      500 clamp(13px, 1.15vw, 16px)/1.65 Menlo,
+      monospace;
+    letter-spacing: -0.025em;
+  }
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font:
+      600 14px/1.25 Archivo,
+      sans-serif;
+  }
+  .toolbar:has(button[hidden]) {
+    display: none;
+  }
+  button:not([hidden]) {
+    margin-top: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--yellow);
+    color: var(--ink);
+    min-height: 44px;
+    padding: 8px 14px;
+  }
+  button:hover {
+    background: var(--coral);
+  }
+  span {
+    margin-top: 14px;
+  }
+</style>

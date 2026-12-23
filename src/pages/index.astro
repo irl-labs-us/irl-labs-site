@@ -106,13 +106,20 @@ const [rolewise, friends] = featured;
         </div>
         <div class="body">
           <p>{framework.summary}</p>
+          <a class="button primary" href="/assessment/">
+            What should I fix first? <ArrowRight class="icon" aria-hidden="true" />
+          </a>
+          <a class="textLink" href="/framework/">
+            Explore the {framework.name}
+            <ArrowRight class="icon" aria-hidden="true" />
+          </a>
           <a
             class="textLink"
             href={framework.href}
             target="_blank"
             rel="noreferrer"
           >
-            Our open-source {framework.name}{" "}
+            View the source on GitHub{" "}
             <ArrowUpRight class="icon" aria-hidden="true" />
           </a>
         </div>
@@ -247,7 +254,7 @@ const [rolewise, friends] = featured;
       </div>
     </section>
     <section id="contact" class="dark">
-      <div class="frame contact">
+      <div class="frame contact" id="shortlist-discussion">
         <div class="invitation">
           <h2 class="display">
             Discuss a <br />

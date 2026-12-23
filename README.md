@@ -39,6 +39,20 @@ To add a project, update `featured`, the band colors in `src/pages/index.astro` 
 
 Replace approved originals in `src/assets`. Keep aspect ratios, check full-size images in `src/components/Viewer.astro` and inspect new preview widths. Archivo and Newsreader are served locally with their licenses. Shared theme tokens live in `src/style.css` and homepage styles live in `src/journal.css`. Review public/social.png when the headline changes. Shared inquiry categories and limits live in worker/src/schema.ts. Keep the public email in content, privacy page, tests and Worker sender consistent.
 
+## Framework resources
+
+The Method section links to `/framework/`. Edit the guide in `src/pages/framework.astro` and the copy control in `src/components/CopyBlock.astro`. The downloadable overview and white paper live in `public/downloads/`. Their editable sources are in `docs/framework/`. When changing either text, regenerate the corresponding PDF, verify pagination and links, and update the displayed page count. Only the PDFs are served.
+
+The guide uses a local marketplace from the cloned IRL Labs repository. Commands were checked with the framework at revision `699cbde`, plugin 0.3.0, Codex CLI 0.179.0 and Claude Code 2.1.356. Before publishing an update, verify both installation paths in disposable profiles. Keep the 11 skills distinct from project setup. No assessment submission service is connected to the guide.
+
+## Human-reviewed repository assessments
+
+The [pilot runbook](docs/assessment-pilot.md) covers scope, reviewer preparation, handling requests, sample replies, deletion and the decision after ten reviews. The static pages are `/assessment/` and `/assessment/sample/`. The public sample and Markdown download come from `src/data/shortlist-review.md`. Keep that fictional snapshot in sync with `examples/assessments/expected/gap.md` in the framework. Review changes before copying, never load remote Markdown at build time.
+
+Set `ASSESSMENT_PILOT` in the build process environment. The approved pilot opens by default with the production contact endpoint and valid public widget key. Unconfigured builds default to closed. Set `closed` explicitly and rebuild to pause intake. For a local walkthrough, run `ASSESSMENT_PILOT=preview npm run preview:assets`. This enables editing and copying only. Release builds reject preview. The first step stays local. The second uses the existing contact Worker and category, with a reviewed plain-text message. The Worker has no new fields, credentials, or routes.
+
+Stop local previews before testing. `npm test` runs the open flow with a dummy endpoint and mocked delivery. Run `ASSESSMENT_PILOT=preview npm test -- tests/assessment.spec.ts` and `ASSESSMENT_PILOT=closed npm test -- tests/assessment.spec.ts` for the other modes. Run `npm run build` and `node tests/artifact.mjs` afterwards to restore clean assets. Do not publish test assets.
+
 ## Contact delivery
 
 On form focus, the controller loads Turnstile. POST JSON to https://api.irllabs.studio/contact. The Worker permits the exact configured origin, limits each connecting IP to five attempts per minute per Cloudflare location, caps the streamed body at 24 KiB and checks schema and trap. Siteverify must return success, matching hostname and action contact. Only the approved category enters the subject. Content stays plain text. The native send_email binding restricts both sender and verified destination. Only a returned message ID results in HTTP 202. This confirms acceptance, not inbox placement. No visitor auto-reply or database.

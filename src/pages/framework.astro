@@ -1,0 +1,369 @@
+---
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowUpRight,
+  Download,
+  Minus,
+  Plus,
+} from "@lucide/astro";
+import Layout from "../components/Layout.astro";
+import CopyBlock from "../components/CopyBlock.astro";
+import { framework } from "../content";
+import "../journal.css";
+
+const guides = [
+  {
+    id: "overview",
+    title: "One-page overview",
+    detail: "Four questions to ask before you delegate.",
+    pages: "1 page",
+  },
+  {
+    id: "white-paper",
+    title: "White paper",
+    detail: "Follow a product decision from budget to release.",
+    pages: "6 pages",
+  },
+];
+const tools = [
+  {
+    name: "Codex CLI",
+    commands: [
+      "codex plugin marketplace add ./agentic-org-framework",
+      "codex plugin add agentic-org@irl-labs",
+      "codex plugin list",
+    ],
+    docs: "https://developers.openai.com/codex/plugins/build/",
+  },
+  {
+    name: "Claude Code",
+    commands: [
+      "claude plugin marketplace add ./agentic-org-framework",
+      "claude plugin install agentic-org@irl-labs",
+      "claude plugin list",
+    ],
+    docs: "https://code.claude.com/docs/en/plugin-marketplaces",
+  },
+];
+const prompt =
+  "Use the agentic-org-evaluation skill to review this idea without editing files. A customer asks a reporting assistant for yesterday’s numbers. How would you check that it shows the right day in their time zone? Describe one success case, one failure case and what a person should verify before release.";
+---
+
+<Layout
+  title="Agentic Organization Framework | IRL Labs"
+  description="Learn how to give AI agents clear assignments, budgets and review criteria. Read the IRL Labs white paper and install the plugin in Codex CLI or Claude Code."
+>
+  <a class="skip" href="#main">
+    Skip to content
+  </a>
+  <header class="sage">
+    <div class="frame mast">
+      <a class="logo" href="/">
+        <img src="/icon.svg" class="mark" alt="" width="48" height="46" />
+        IRL LABS
+      </a>
+      <a class="lablink" href="/#method">
+        <ArrowLeft class="icon" aria-hidden="true" /> How we work
+      </a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="sage">
+      <div class="frame framework-intro">
+        <div>
+          <div class="mono tag">Open source</div>
+          <h1>
+            Agentic Organization <em>Framework</em>
+          </h1>
+        </div>
+        <div class="lead">
+          <p>
+            What can your AI agent change? When should it stop? How will you
+            know it helped?
+          </p>
+          <p>
+            Our framework helps founders and small teams answer those questions
+            before handing work to an agent.
+          </p>
+          <a class="button dark" href="#install">
+            Install the plugin <ArrowDown class="icon" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </section>
+    <section aria-label="Framework downloads" class="downloads">
+      {guides.map((guide) => (
+        <a
+          download
+          href={`/downloads/agentic-organization-framework-${guide.id}.pdf`}
+        >
+          <div>
+            <span class="mono">PDF · {guide.pages}</span>
+            <h2>{guide.title}</h2>
+            <p>{guide.detail}</p>
+          </div>
+          <Download class="icon" aria-hidden="true" />
+          <span class="sr-only">Download PDF</span>
+        </a>
+      ))}
+    </section>
+    <section id="install" class="frame guide">
+      <div>
+        <div class="mono tag">Getting started</div>
+        <h2>
+          Install the <em>plugin</em>
+        </h2>
+        <p>
+          The plugin gives your agent 11 skills for tasks like setting
+          priorities, reviewing changes and evaluating results. You decide which
+          to use.
+        </p>
+        <a href={framework.href} class="textLink">
+          View on GitHub <ArrowUpRight class="icon" aria-hidden="true" />
+        </a>
+      </div>
+      <div class="steps">
+        <h3>1. Get a copy of the framework</h3>
+        <p>
+          You’ll need Git and either Codex CLI or Claude Code. In a terminal, go
+          to a folder outside your project where you want to keep the framework.
+          Run this once.
+        </p>
+        <CopyBlock
+          label="Git command"
+          value={`git clone ${framework.href}.git`}
+        />
+        <p>
+          If you already have a copy, start in the folder that contains{" "}
+          <code>agentic-org-framework</code>. Review the source before
+          installing and keep the folder in place.
+        </p>
+
+        <h3>2. Choose your coding agent</h3>
+        <p>
+          Stay in that same folder. Open the instructions for your tool and run
+          its three commands in the terminal. They register your local copy,
+          install the plugin and list your plugins.
+        </p>
+        {tools.map((tool) => (
+          <details>
+            <summary>
+              {tool.name}
+              <Plus class="icon expand" aria-hidden="true" />
+              <Minus class="icon collapse-icon" aria-hidden="true" />
+            </summary>
+            <CopyBlock
+              label={`${tool.name} commands`}
+              value={tool.commands.join("\n")}
+            />
+            <a class="textLink" href={tool.docs}>
+              {tool.name} documentation{" "}
+              <ArrowUpRight class="icon" aria-hidden="true" />
+            </a>
+          </details>
+        ))}
+        <p>
+          Look for <code>agentic-org@irl-labs</code> marked installed and
+          enabled. If the plugin command is unavailable, check your tool’s
+          version and workspace policy. Codex users can also follow the{" "}
+          <a href={`${framework.href}#install-the-skills-in-any-agent`}>
+            standalone skill instructions
+          </a>
+          . Choose one installation method per tool to avoid duplicates.
+        </p>
+        <h3>3. Try a review</h3>
+        <p>
+          Open a fresh session in your own project. In Codex CLI, use{" "}
+          <code>/skills</code> to find <code>agentic-org-evaluation</code>. In
+          Claude Code, type <code>/agentic-org:agentic-org-evaluation</code>.
+          Try this request.
+        </p>
+        <CopyBlock label="example prompt" value={prompt} prompt />
+        <p>
+          Look for a test that compares the customer’s local date with the date
+          on the report. A successful tool call alone can’t tell you whether
+          they saw the right numbers.
+        </p>
+        <p>
+          For your next task, try <code>agentic-org-strategy</code> to set
+          priorities or <code>agentic-org-budget</code> to define when work
+          should stop.
+        </p>
+      </div>
+    </section>
+    <section class="dark">
+      <div class="frame guide more">
+        <h2>
+          Use it in <em>your project</em>
+        </h2>
+        <div>
+          <p>
+            Installing the plugin leaves your project files alone. For a review
+            of an existing product, start with the{" "}
+            <a href={`${framework.href}/blob/main/ASSESS.md`}>
+              assessment guide
+            </a>
+            . To add team practices and repository checks, follow the{" "}
+            <a href={`${framework.href}/blob/main/SETUP.md`}>setup interview</a>{" "}
+            and review the proposed changes before applying them.
+          </p>
+          <a href="/assessment/" class="button primary">
+            What should I fix first? <ArrowUpRight class="icon" aria-hidden="true" />
+          </a>
+          <a href="/#contact" class="textLink">
+            Discuss a project <ArrowUpRight class="icon" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .framework-intro,
+  .guide {
+    display: grid;
+    grid-template-columns: 53% 40%;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: clamp(44px, 5.5vw, 100px);
+  }
+  h1,
+  h2,
+  h3,
+  summary {
+    font-weight: 760;
+    letter-spacing: -0.055em;
+    line-height: 1;
+    text-wrap: balance;
+  }
+  h1 {
+    font-stretch: 90%;
+    font-size: clamp(54px, 6.9vw, 116px);
+    line-height: 0.94;
+    margin-top: 24px;
+  }
+  em {
+    display: block;
+    font-size: 1.09em;
+  }
+  .lead {
+    font-size: clamp(18px, 1.48vw, 25px);
+  }
+  .lead p:first-child {
+    font: 410 clamp(26px, 2.4vw, 42px)/1.12 var(--serif);
+  }
+  p + p,
+  .steps > p {
+    margin-top: 16px;
+  }
+  .button,
+  .textLink {
+    margin-top: 24px;
+  }
+  .downloads {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .downloads a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: clamp(26px, 3.2vw, 60px) 5vw;
+    gap: 12px;
+    background: var(--yellow);
+  }
+  .downloads a:nth-child(2) {
+    background: var(--coral);
+  }
+  .downloads a:hover h2 {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+  }
+  .downloads .icon {
+    width: 32px;
+    height: 32px;
+  }
+  .downloads h2 {
+    margin: 11px 0;
+    font-size: clamp(28px, 3vw, 53px);
+  }
+  .guide {
+    grid-template-columns: 32% 60%;
+    align-items: start;
+    font-size: clamp(17px, 1.32vw, 22px);
+  }
+  .guide h2 {
+    font-size: clamp(42px, 4.4vw, 78px);
+    margin-block: 21px;
+  }
+  .guide p a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .guide p a:hover {
+    text-decoration-thickness: 2px;
+  }
+  .guide code {
+    overflow-wrap: anywhere;
+    font-size: 0.88em;
+  }
+  .steps h3 {
+    font-size: clamp(26px, 2.3vw, 42px);
+  }
+  .steps h3:not(:first-child) {
+    margin-top: 48px;
+  }
+  .steps details {
+    border-bottom: 1px solid var(--ink);
+  }
+  .steps details:first-of-type {
+    margin-top: 24px;
+    border-top: 1px solid var(--ink);
+  }
+  .steps summary {
+    cursor: pointer;
+    padding-block: 20px;
+    font-size: 23px;
+    font-weight: 650;
+    letter-spacing: -0.03em;
+  }
+  .steps details[open] .textLink {
+    margin: 16px 0 24px;
+  }
+  .more h2 {
+    margin: 0;
+  }
+  @media (max-width: 760px) {
+    .framework-intro,
+    .guide,
+    .downloads {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .framework-intro,
+    .guide {
+      gap: 30px;
+    }
+    .lead {
+      max-width: 32em;
+    }
+    h1 {
+      font-size: clamp(44px, 14vw, 86px);
+    }
+    .downloads .icon {
+      width: 25px;
+      height: 25px;
+    }
+    .mast .lablink {
+      font-size: 14px;
+    }
+    .guide h2 em {
+      display: inline;
+    }
+    .steps h3:not(:first-child) {
+      margin-top: 34px;
+    }
+  }
+</style>

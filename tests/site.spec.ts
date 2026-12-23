@@ -163,7 +163,7 @@ test("mobile menu, consulting details and Site Selector zoom", async ({
   await expect(shot).toBeFocused();
 });
 
-for (const path of ["/", "/privacy/", "/missing-page/"])
+for (const path of ["/", "/framework/", "/privacy/", "/missing-page/"])
   test(`axe ${path}`, async ({ page }) => {
     await page.goto(path);
     const result = await new AxeBuilder({ page }).analyze();

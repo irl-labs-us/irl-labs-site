@@ -61,7 +61,7 @@ Review the results after ten and again by twenty. Keep the denominator fixed, in
 
 ## Rehearsal without sending anything
 
-Use fictional Shortlist S1. In preview, enter `https://github.com/example/shortlist` as a format example only, beta, technical reliability, a researcher, and “Save three locations and confirm persistence.” Use the supplied offline fixture as the only source. Never look up the example URL. Check the draft, edit the task, copy it, and compare it with the [fictional brief](../src/data/shortlist-review.md). Rehearse this private reply locally.
+Use fictional Shortlist S1. In preview, enter `https://github.com/example/shortlist` as a format example only, beta, technical reliability, a researcher, and “Save three locations and confirm persistence.” Use the supplied offline fixture as the only source. Never look up the example URL. Check the draft, edit the task, copy it, and compare it with the [fictional brief](../src/data/shortlist-review.ts). Rehearse this private reply locally.
 
 > Shortlist can say “Saved” even when the service returns false. The response contract is in S1 Store.txt lines 1 to 3. Save.txt lines 1 to 4 waits but ignores the returned value. Keep the waiting state and the successful confirmation. Start with the failure path in F1. The report includes a task and three checks. I didn’t run the app, so I can’t say how often this affects people.
 

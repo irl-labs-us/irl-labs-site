@@ -47,7 +47,7 @@ The guide uses a local marketplace from the cloned IRL Labs repository. Commands
 
 ## Human-reviewed repository assessments
 
-The [pilot runbook](docs/assessment-pilot.md) covers scope, reviewer preparation, handling requests, sample replies, deletion and the decision after ten reviews. The static pages are `/assessment/` and `/assessment/sample/`. The public sample and Markdown download come from `src/data/shortlist-review.md`. Keep that fictional snapshot in sync with `examples/assessments/expected/gap.md` in the framework. Review changes before copying, never load remote Markdown at build time.
+The [pilot runbook](docs/assessment-pilot.md) covers scope, reviewer preparation, handling requests, sample replies, deletion and the decision after ten reviews. The static pages are `/assessment/` and `/assessment/sample/`. The public sample and Markdown download come from `src/data/shortlist-review.ts`. Keep the S1 evidence and F1 decision consistent with `examples/assessments/expected/gap.md` in the framework. Review changes before copying, never load remote Markdown at build time.
 
 Set `ASSESSMENT_PILOT` in the build process environment. The approved pilot opens by default with the production contact endpoint and valid public widget key. Unconfigured builds default to closed. Set `closed` explicitly and rebuild to pause intake. For a local walkthrough, run `ASSESSMENT_PILOT=preview npm run preview:assets`. This enables editing and copying only. Release builds reject preview. The first step stays local. The second uses the existing contact Worker and category, with a reviewed plain-text message. The Worker has no new fields, credentials, or routes.
 

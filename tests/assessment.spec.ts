@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { readFileSync } from "node:fs";
+import { report } from "../src/data/shortlist-review";
 import { valid } from "../worker/src/schema";
 
 const mode = process.env.ASSESSMENT_PILOT ?? "open";
@@ -66,10 +66,13 @@ test("Method and the guide link to one fictional, printable, downloadable report
   const link = await page.locator("[download]").getAttribute("href");
   const file = await request.get(link ?? "");
   expect(file.ok()).toBe(true);
-  expect(await file.text()).toBe(
-    readFileSync("src/data/shortlist-review.md", "utf8"),
-  );
-  expect(await file.text()).toContain(text);
+  const download = await file.text();
+  expect(download).toContain(text);
+  const visible = await page.locator("article").innerText();
+  for (const item of Object.values(report).flat(2)) {
+    expect(download).toContain(item);
+    expect(visible.toLowerCase()).toContain(item.toLowerCase());
+  }
   await checkAccessibility(page);
   await page.emulateMedia({ media: "print" });
   await expect(page.locator("aside")).toBeHidden();

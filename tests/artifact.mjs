@@ -32,10 +32,10 @@ if (pilot === "open") assert.match(assessment.replace(/\s+/g, " "), retention);
 assert.equal(assessment.includes('id="scope"'), pilot !== "closed");
 assert.equal(assessment.includes('id="inquiry"'), pilot !== "closed");
 assert.equal(assessment.includes("Send review request"), pilot === "open");
-assert.equal(
-  readFileSync("dist/downloads/shortlist-review.md", "utf8"),
-  readFileSync("src/data/shortlist-review.md", "utf8"),
-);
+const sample = readFileSync("dist/downloads/shortlist-review.md", "utf8");
+assert.match(sample, /^# Can I trust Shortlist/);
+assert.match(sample, /Fictional sample/);
+assert.match(sample, /^> Check finding F1/m);
 console.log("Static output checked");
 
 for (const [route, card] of Object.entries({

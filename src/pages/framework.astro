@@ -34,6 +34,7 @@ const tools = [
       "codex plugin add agentic-org@irl-labs",
       "codex plugin list",
     ],
+    update: ["codex plugin add agentic-org@irl-labs", "codex plugin list"],
     docs: "https://developers.openai.com/codex/plugins/build/",
   },
   {
@@ -41,6 +42,11 @@ const tools = [
     commands: [
       "claude plugin marketplace add ./agentic-org-framework",
       "claude plugin install agentic-org@irl-labs",
+      "claude plugin list",
+    ],
+    update: [
+      "claude plugin marketplace update irl-labs",
+      "claude plugin update agentic-org@irl-labs",
       "claude plugin list",
     ],
     docs: "https://code.claude.com/docs/en/plugin-marketplaces",
@@ -119,6 +125,7 @@ const prompt =
           priorities, reviewing changes and evaluating results. You decide which
           to use.
         </p>
+        <p>Already installed? <a href="#update">Update the plugin</a>.</p>
         <a href={framework.href} class="textLink">
           View on GitHub <ArrowUpRight class="icon" aria-hidden="true" />
         </a>
@@ -189,6 +196,54 @@ const prompt =
           For your next task, try <code>agentic-org-strategy</code> to set
           priorities or <code>agentic-org-budget</code> to define when work
           should stop.
+        </p>
+      </div>
+    </section>
+    <section id="update" class="frame guide">
+      <div>
+        <div class="mono tag">Already installed?</div>
+        <h2>Update the <em>plugin</em></h2>
+        <p>
+          Keep your existing reports. You can use the same folder and coding
+          agent you chose when you installed the plugin.
+        </p>
+        <p>
+          Installed the skills directly or connected your agent to GitHub?
+          Follow the <a href={`${framework.href}#update-the-plugin`}>README
+          instructions for your setup</a>.
+        </p>
+      </div>
+      <div class="steps">
+        <h3>1. Get the latest changes</h3>
+        <p>
+          In a terminal, open the original <code>agentic-org-framework</code>{" "}
+          folder. Run <code>git status</code>. If you’re on <code>main</code>{" "}
+          and the working tree is clean, run the command below. If you have
+          changes or Git can’t update, stop and save your work before continuing.
+        </p>
+        <CopyBlock label="framework update command" value="git pull --ff-only origin main" />
+        <h3>2. Update your coding agent’s copy</h3>
+        <p>
+          Choose your agent and run its commands. In Codex, running{" "}
+          <code>plugin add</code> again installs the updated version.
+        </p>
+        {tools.map((tool) => (
+          <details>
+            <summary>
+              {tool.name}
+              <Plus class="icon expand" aria-hidden="true" />
+              <Minus class="icon collapse-icon" aria-hidden="true" />
+            </summary>
+            <CopyBlock label={`${tool.name} update commands`} value={tool.update.join("\n")} />
+          </details>
+        ))}
+        <h3>3. Check the update</h3>
+        <p>
+          Look for <code>agentic-org@irl-labs</code> installed and enabled.
+          Restart your agent and open a fresh session. To check for the new
+          report format, ask it to find{" "}
+          <code>agentic-org-evaluation/report/GUIDE.md</code> in the installed
+          skills and describe the first section.
         </p>
       </div>
     </section>
@@ -332,6 +387,9 @@ const prompt =
   }
   .steps details[open] .textLink {
     margin: 16px 0 24px;
+  }
+  #update {
+    border-top: 1px solid var(--ink);
   }
   .more h2 {
     margin: 0;

@@ -24,6 +24,9 @@ test("the Method section leads to both downloads and the installation guide", as
   await page.getByRole("link", { name: "Install the plugin" }).click();
   await expect(page).toHaveURL(/#install$/);
   await expect(page.locator("#install")).toBeInViewport();
+  await page.getByRole("link", { name: "Update the plugin" }).click();
+  await expect(page).toHaveURL(/#update$/);
+  await expect(page.locator("#update")).toBeInViewport();
 });
 
 test("both plugin routes are keyboard-accessible and copy the exact command text", async ({
@@ -44,7 +47,12 @@ test("both plugin routes are keyboard-accessible and copy the exact command text
     await page.keyboard.press("Enter");
   }
   const snippets = page.locator("[data-snippet]");
-  await expect(snippets).toHaveCount(4);
+  await expect(snippets).toHaveCount(7);
+  expect(await page.locator("#update [data-snippet] code").allTextContents()).toEqual([
+    "git pull --ff-only origin main",
+    "codex plugin add agentic-org@irl-labs\ncodex plugin list",
+    "claude plugin marketplace update irl-labs\nclaude plugin update agentic-org@irl-labs\nclaude plugin list",
+  ]);
   await expect(snippets.nth(1)).toContainText(
     "codex plugin add agentic-org@irl-labs",
   );

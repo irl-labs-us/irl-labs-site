@@ -47,6 +47,28 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
+test("the opening offers a free review only while requests are open", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("header a[href='#contact']")).toBeVisible();
+  const opening = page.locator(".opening");
+  const review = opening.getByRole("link", { name: "Request a free human review" });
+  if (mode !== "open") {
+    await expect(review).toHaveCount(0);
+    await expect(opening.locator("a[href='#contact']")).toBeVisible();
+    return;
+  }
+  await page.evaluate(() => document.fonts.ready);
+  for (const [width, height] of [[320, 640], [375, 812], [390, 844], [768, 1024], [1024, 768], [1280, 800], [1440, 900]]) {
+    await page.setViewportSize({ width, height });
+    await expect(review).toBeInViewport({ ratio: 1 });
+    await expect(opening.getByText(/one task in your public GitHub project/)).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
+  await review.press("Enter");
+  await expect(page).toHaveURL(/\/assessment\/$/);
+  await expect(page.getByRole("link", { name: "Request a review" })).toBeVisible();
+});
+
 test("Method and the guide link to one fictional, printable, downloadable report", async ({
   page,
   request,

@@ -270,7 +270,14 @@ h1 > span,
 .intro strong {
   font-weight: 710;
 }
+#review-note {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.4;
+}
 .calls {
+  align-items: baseline;
+  flex-wrap: wrap;
   gap: 30px;
   margin-top: calc(2.45 * var(--unit));
 }

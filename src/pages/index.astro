@@ -27,6 +27,8 @@ import {
   mapSource,
 } from "../content";
 import "../journal.css";
+import { mode } from "../pilot";
+const reviewOpen = mode === "open";
 const [rolewise, friends] = featured;
 ---
 
@@ -81,10 +83,16 @@ const [rolewise, friends] = featured;
             {company.approach}
           </p>
           <div class="calls">
-            <a class="button primary" href="#contact">
-              {company.primaryCta}{" "}
-              <ArrowRight class="icon" aria-hidden="true" />
-            </a>
+            <div>
+              <a class="button primary" href={reviewOpen ? "/assessment/" : "#contact"}
+                aria-describedby={reviewOpen ? "review-note" : undefined}>
+                {reviewOpen ? "Request a free human review" : company.primaryCta}{" "}
+                <ArrowRight class="icon" aria-hidden="true" />
+              </a>
+              {reviewOpen && (
+                <p id="review-note">Choose one task in your public GitHub project.</p>
+              )}
+            </div>
             <a class="lablink" href="#work">
               {company.secondaryCta}{" "}
               <ArrowDown class="icon" aria-hidden="true" />

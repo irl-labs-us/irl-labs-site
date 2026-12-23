@@ -425,7 +425,18 @@ import "../../journal.css";
       padding: 15px;
     }
   }
+  @page {
+    margin: 13mm 13mm 16mm;
+    @bottom-right {
+      content: counter(page) " / " counter(pages);
+      font: 9pt sans-serif;
+      color: #474942;
+    }
+  }
   @media print {
+    :global(body) {
+      background: white;
+    }
     .skip,
     aside,
     .actions,
@@ -436,7 +447,7 @@ import "../../journal.css";
       width: 100%;
     }
     article {
-      font-size: 10.5pt;
+      font-size: 10pt;
       line-height: 1.32;
     }
     .mast {
@@ -447,7 +458,7 @@ import "../../journal.css";
     }
     .band,
     .opening-report {
-      padding-block: 18pt;
+      padding-block: 26pt;
     }
     .band,
     .journey,
@@ -457,13 +468,8 @@ import "../../journal.css";
     .band {
       padding-inline: 14pt;
     }
-    .opening-report,
-    .columns,
-    .details {
+    .opening-report {
       gap: 4%;
-    }
-    .details {
-      grid-template-columns: 42fr 54fr;
     }
     .journey,
     .message,
@@ -471,7 +477,7 @@ import "../../journal.css";
       padding: 10pt;
     }
     .journey li {
-      padding-bottom: 12pt;
+      padding-bottom: 16pt;
       gap: 9pt;
     }
     .lead,
@@ -479,11 +485,17 @@ import "../../journal.css";
     .credit,
     .tag,
     .message p {
-      font-size: 10.5pt;
+      font-size: 10pt;
+    }
+    .lead,
+    .coral p,
+    .opening-report,
+    .journey {
+      font-size: 11pt;
     }
     .band h2,
     h1 em {
-      font-size: 23pt;
+      font-size: 21pt;
     }
     h1 {
       margin: 12pt 0;
@@ -499,10 +511,10 @@ import "../../journal.css";
       font-size: 19pt;
     }
     .pair {
-      margin: 14pt 0;
+      margin: 17pt 0;
     }
     .pair div {
-      padding-block: 10pt;
+      padding-block: 13pt;
     }
     dd {
       font-size: 20pt;
@@ -510,16 +522,36 @@ import "../../journal.css";
     .repair,
     .sources,
     .sage {
-      padding-block: 11pt;
+      padding-block: 13pt;
     }
-    .repair,
-    .sage {
-      .columns {
-        grid-template-columns: 27fr 69fr;
-      }
+    .columns,
+    .details {
+      display: block;
     }
-    .repair {
-      break-before: page;
+    p {
+      max-width: none;
+    }
+    p + p,
+    .agent {
+      margin-top: 6pt;
+    }
+    .columns h2,
+    .sources h2 {
+      margin-bottom: 6pt;
+    }
+    h1,
+    h2,
+    h3,
+    dt {
+      break-after: avoid;
+    }
+    p,
+    blockquote {
+      orphans: 3;
+      widows: 3;
+    }
+    .recheck {
+      break-before: avoid;
     }
     .ruled {
       padding-top: 6pt;
@@ -530,8 +562,7 @@ import "../../journal.css";
     .recheck {
       margin-top: 6pt;
     }
-    .dark h2,
-    .sources h2 {
+    .dark h2 {
       margin-bottom: 12pt;
     }
     .recheck {
@@ -540,6 +571,12 @@ import "../../journal.css";
     .agent {
       font-size: 10pt;
     }
+    .dark,
+    .coral,
+    .repair,
+    .journey li,
+    .details p,
+    .recheck,
     .agent,
     .ruled,
     .pair {

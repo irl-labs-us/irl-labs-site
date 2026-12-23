@@ -4,33 +4,33 @@ export const report = {
   byline: "IRL Labs · 23 December 2026 · Snapshot S1",
   question: "Can I trust Shortlist when it says “Saved”?",
   verdict: "Not yet.",
-  lead: "Shortlist gets the first part right. It tells you it’s saving your list and waits for an answer. Then it says “Saved” no matter which answer comes back.",
+  lead: "You pick three places to visit tomorrow. Shortlist tells you “Saved” even when it hasn’t saved your list.",
   recommendation:
-    "I’d fix that before asking anyone to rely on Shortlist for a visit.",
+    "I’d hold off on inviting more people to the beta. First, make sure you can try again without picking those places a second time.",
   journey: "Where the save goes wrong",
   steps: [
-    ["You pick three places.", "You want to visit them tomorrow."],
-    ["You tap Save.", "Shortlist says “Saving” while it waits."],
-    ["The service answers.", "It tells Shortlist whether it saved the list."],
-    ["Shortlist says “Saved.”", "Even when nothing was saved."],
+    ["You tap Save.", "Your three places are on screen."],
+    ["Shortlist says “Saving.”", "It waits for an answer."],
+    ["The answer comes back.", "This time, the list didn’t save."],
+    ["You see “Saved.”", "There’s no sign you need to try again."],
   ],
-  test: "The test that matters most",
+  test: "Would you close the page?",
   scenario:
-    "Imagine you’re a researcher planning tomorrow’s visits. You’ve picked three locations and tapped Save. This time, the service turns down the request.",
+    "It’s the end of the day. You’re about to shut your laptop. Here’s what you’d see if the save failed.",
   answers: [
     ["What happened", "The list didn’t save."],
     ["What you see", "“Saved”"],
   ],
   impact:
-    "Would you close the page? I would. And I might not find out I needed to try again until I was out the door.",
+    "I’d close it. I might only find out I needed to try again tomorrow morning, just as I’m heading out.",
   decision: "Your call",
-  decisionQuestion: "Should you invite more people into the beta?",
+  decisionQuestion: "How will you know you’re ready?",
   advice:
-    "I’d wait until your team can show you a failed save and a successful retry with the same three places. Ask them to open the list again so you can see what actually stuck.",
+    "Ask your team to show you a failed save. Can you still see your three places? Try again, then reopen the list together. I’d want to see all three places in one list before inviting anyone else.",
   finding: "A failed save looks successful",
-  fix: "Ask your engineer to keep “Saving” on screen until the reply arrives. Show “Saved” only if the answer is yes. Otherwise, keep all three places in view and offer a retry.",
+  fix: "Shortlist already waits for an answer. Keep that part. Show “Saved” only when the list really did save. If it didn’t, leave the places on screen and give people a way to try again.",
   suggestion:
-    "“We couldn’t save your list. Your three places are still here. Try again.”",
+    "“We couldn’t save your list. Your choices are still here. Try again.”",
   checks: [
     [
       "Save the list.",
@@ -38,11 +38,11 @@ export const report = {
     ],
     [
       "Make the save fail.",
-      "Start a fresh list and have your engineer reject the save. Look for all three places and a retry button. “Saved” should never appear.",
+      "Pick three places for a new list. Ask your engineer to make this save fail. Look for all three places and a retry button. “Saved” should never appear.",
     ],
     [
       "Try again.",
-      "Let the retry succeed. Check that it created just one copy of the new list with all three places.",
+      "Tap the retry button without reselecting any places. Once it saves, reopen the list. You should find one new list with all three places.",
     ],
   ],
   evidence: [
@@ -56,9 +56,9 @@ export const report = {
     ],
   ],
   limits:
-    "The mismatch is clear in these two excerpts. I didn’t run Shortlist. There might be a draft elsewhere, so I can’t say whether anyone lost a list.",
+    "I read those two excerpts. I didn’t run Shortlist or check whether it keeps a draft somewhere else. I can tell you the message is misleading. I can’t tell you whether anyone lost a list.",
   prompt:
-    "Check finding F1 in Shortlist S1 against Store.txt lines 1–3 and Save.txt lines 1–4. In an approved local test, return false for three fictional places. Stop if the contract differs or “Saved” doesn’t appear. With approval, edit only the save handler and its tests. Keep the waiting message. Show “Saved” only on true. On false, retain all three locations, explain the failure and offer retry. Test success, rejection and a successful retry. Read back the saved list and check for duplicates. Report the diff, results and anything unverified. Stop if broader changes are needed. Don’t deploy or use customer data.",
+    "Check finding F1 in Shortlist S1. Read Store.txt lines 1–3 and Save.txt lines 1–4. In an approved local test, try saving three made-up places and have the service return false. Stop if the files work differently or the screen doesn’t say “Saved.” With approval, change only the save handler and its tests. Keep “Saving” while you wait. Show “Saved” only on true. On false, explain what happened, keep the choices and offer a retry. Test a successful save, a failed save and a retry that succeeds. Reopen the list and check for all three places and no duplicates. Show me the changes, test results and anything you couldn’t verify. Stop if you need wider changes. Don’t deploy or use customer data.",
   recheck:
     "Want me to take another look? Send the revised version and mention F1 so I can check the same save again.",
 } as const;

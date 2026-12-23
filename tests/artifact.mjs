@@ -16,7 +16,8 @@ for (const file of readdirSync("dist", { recursive: true })) {
 }
 const assessment = readFileSync("dist/assessment/index.html", "utf8");
 const productionContact =
-  process.env.PUBLIC_CONTACT_ENDPOINT === "https://api.irllabs.studio/contact" &&
+  process.env.PUBLIC_CONTACT_ENDPOINT ===
+    "https://api.irllabs.studio/contact" &&
   /^0x[\w-]{15,}$/.test(process.env.PUBLIC_TURNSTILE_SITE_KEY ?? "");
 const pilot =
   process.env.ASSESSMENT_PILOT ?? (productionContact ? "open" : "closed");
@@ -36,3 +37,22 @@ assert.equal(
   readFileSync("src/data/shortlist-review.md", "utf8"),
 );
 console.log("Static output checked");
+
+for (const [route, card] of Object.entries({
+  "": "studio",
+  "assessment/": "assessment",
+  "assessment/sample/": "sample",
+  "framework/": "framework",
+})) {
+  const html = readFileSync(`dist/${route}index.html`, "utf8");
+  const file = `social-${card}-v1.png`;
+  for (const tag of ["og:image", "twitter:image"]) {
+    assert(
+      html.includes(`"${tag}" content="https://irllabs.studio/${file}"`),
+      route,
+    );
+  }
+  const bytes = readFileSync(`dist/${file}`);
+  assert.equal(bytes.readUInt32BE(16), 1200);
+  assert.equal(bytes.readUInt32BE(20), 630);
+}

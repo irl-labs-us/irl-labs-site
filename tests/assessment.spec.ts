@@ -99,11 +99,21 @@ test("Method and the guide link to one fictional, printable, downloadable report
   await page.emulateMedia({ media: "print" });
   await expect(page.locator("aside")).toBeHidden();
   await expect(page.locator("blockquote")).toBeVisible();
-  await page.pdf({
-    path: "reports/sample-report.pdf",
-    format: "Letter",
-    margin: { top: "0.5in", bottom: "0.5in", left: "0.5in", right: "0.5in" },
-  });
+  await page.evaluate(() => document.fonts.ready);
+  for (const format of ["Letter", "A4"] as const) {
+    const pdf = await page.pdf({
+      path:
+        format === "Letter"
+          ? "reports/sample-report.pdf"
+          : "reports/sample-report-a4.pdf",
+      format,
+      printBackground: true,
+    });
+    expect(
+      pdf.toString("latin1").match(/\/Type\s*\/Page\b/g),
+      format,
+    ).toHaveLength(2);
+  }
 });
 
 test("sample discussion is an editable inquiry and sends nothing by itself", async ({

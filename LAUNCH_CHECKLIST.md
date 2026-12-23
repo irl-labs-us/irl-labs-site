@@ -1,6 +1,6 @@
-# Launch checklist · 15 December 2026
+# Launch checklist · 23 December 2026
 
-**Hold public release.** Local checks passed. Follow the [setup runbook](README.md) in order after approval.
+**The founder approved publication of the assessment pilot on 23 December 2026.** The studio homepage and shared contact form are live. Apply the [setup runbook](README.md) to any approved infrastructure changes.
 
 ## 1. Completed implementation
 - [x] Astro static site, licensed local Archivo, original assets, responsive images, accessible screenshot dialogs, privacy and error pages, search metadata and social image.
@@ -18,9 +18,12 @@
 - [ ] P0 Configure protected environments, account-scoped credentials, verified destination, Turnstile keys, Cloudflare custom domains and redirect rules per README. Keep the publication flag off until authorized.
 
 ## 4. Founder decisions
+- [x] Founder approved a 30-day maximum from the last exchange for pilot messages, notes and reports in the working mailbox and files. Earlier removal is available on request.
+- [x] Two independent AI reviewers agreed on the decision and action for each of the four fictional practice cases. Both repeated the changed case with the same result.
+- [x] Angela Orthmeyer owns reviews and removal requests. Private response and early deletion were rehearsed offline using the [reviewer runbook](docs/assessment-pilot.md).
 - [ ] P0 Review privacy and actual mailbox handling, and approve public release of the source and screenshots. Review product statuses, public staging link and reply commitment.
 - [ ] P0 Review npm audit before release. Four moderate findings remain in Astro, css-select, css-what and svgo after compatible fixes. No high or critical findings. The build uses trusted static markup and assets, no Node server adapter or user-generated templates. Recheck patched versions and rerun validation. Worker install reported zero advisories.
-- [ ] P1 Check real iOS and Android scrolling, zoom, VoiceOver and keyboard navigation. Approve DNS, sender onboarding, merge, both deployments and a single real delivery test separately.
+- [ ] P1 Check real iOS and Android scrolling, zoom, VoiceOver and keyboard navigation. Approve any DNS, sender, merge and deployment changes separately.
 
 ## 5. Production deployment
 - [ ] Push feature/studio-site after source publication approval, open a PR against main, require green CI, review and merge only when authorized.
@@ -28,4 +31,5 @@
 
 ## 6. Post-launch verification
 - [ ] Confirm HTTPS, www redirect, canonical URL, privacy, 404, sitemap, social preview, screenshots and external links. Rerun axe and Lighthouse with live infrastructure.
-- [ ] With separate permission, submit once. Verify the Turnstile check, HTTP 202, actual inbox delivery, authenticated From and visitor Reply-To. Check both existing aliases with approval. Confirm no content in logs. Follow README rollback steps for failures.
+- [x] On 23 December 2026 the live contact endpoint returned 204 for the studio origin preflight. One authorized synthetic “A project” submission showed the website’s success state and reached the inbox. Subject, multiline content, From and Reply-To matched. SPF, DKIM and DMARC passed.
+- [ ] After an approved pilot release, check the deployed assessment page and form configuration. The live delivery check covered the shared homepage route. Check fallback aliases or send another real test only with approval. Confirm no content in logs. Follow README rollback steps for failures.

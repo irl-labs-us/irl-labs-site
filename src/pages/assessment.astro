@@ -1,0 +1,286 @@
+---
+import { ArrowRight, ArrowLeft, ArrowDown } from "@lucide/astro";
+import Layout from "../components/Layout.astro";
+import AssessmentRequest from "../components/AssessmentRequest.astro";
+import "../journal.css";
+
+const productionContact =
+  import.meta.env.PUBLIC_CONTACT_ENDPOINT === "https://api.irllabs.studio/contact" &&
+  /^0x[\w-]{15,}$/.test(import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "");
+const mode = process.env.ASSESSMENT_PILOT ?? (productionContact ? "open" : "closed");
+if (
+  !["closed", "preview", "open"].includes(mode) ||
+  (process.env.RELEASE === "1" && mode === "preview")
+) {
+  throw Error("Invalid assessment pilot mode for this build");
+}
+const open = mode === "open";
+const preview = mode === "preview";
+---
+
+<Layout
+  title="What should I fix first? | IRL Labs"
+  description="See how a human reviewer traces one task through a public GitHub repository and turns the evidence into a brief and a task for your coding agent."
+>
+  <a class="skip" href="#main">
+    Skip to content
+  </a>
+  <header class="sage">
+    <div class="frame mast">
+      <a class="logo" href="/">
+        <img src="/icon.svg" class="mark" alt="" width="48" height="46" />
+        IRL LABS
+      </a>
+      <a class="lablink" href="/framework/">
+        <ArrowLeft class="icon" aria-hidden="true" />
+        Framework
+      </a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="sage">
+      <div class="frame split hero">
+        <div>
+          <div class="mono tag">Launch readiness pilot</div>
+          <h1>
+            What should I <em>fix first?</em>
+          </h1>
+        </div>
+        <div class="pitch">
+          <p>
+            Pick one thing a customer needs to do. We’ll trace it through your
+            public GitHub repository and tell you where they could get stuck.
+          </p>
+          <p>
+            A person reviews the code and writes your brief. The pilot is free.
+          </p>
+          <a class="button dark" href="#request">
+            {open
+              ? "Request a review"
+              : preview
+                ? "Preview the request"
+                : "Check availability"}
+            <ArrowDown class="icon" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="yellow">
+      <div class="frame split example">
+        <div>
+          <div class="mono tag">Fictional sample · Shortlist</div>
+          <h2>
+            It says “Saved.” <em>Was it?</em>
+          </h2>
+        </div>
+        <div>
+          <p>
+            A researcher saves three locations. The app confirms the save even
+            when the service rejects it. See the evidence, the suggested fix and
+            a prompt to try with a coding agent.
+          </p>
+          <a class="textLink" href="/assessment/sample/">
+            Read the sample report{" "}
+            <ArrowRight class="icon" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="frame split process">
+      <div>
+        <h2>
+          One task, <em>one brief</em>
+        </h2>
+        <a href="/framework/" class="textLink">
+          How we review work <ArrowRight class="icon" aria-hidden="true" />
+        </a>
+      </div>
+      <ol>
+        <li>
+          <h3>Choose a focus</h3>
+          <p>
+            For design and usability, we read labels, messages and recovery
+            steps. For technical reliability, we follow state changes, failures
+            and test expectations.
+          </p>
+        </li>
+        <li>
+          <h3>Agree on the scope</h3>
+          <p>
+            We’ll check your authority and confirm timing by email. We read
+            selected files at one revision. We won’t run your code, edit the
+            repository or scan a live system.
+          </p>
+        </li>
+        <li>
+          <h3>Get a private report</h3>
+          <p>
+            We’ll email up to three findings with evidence, what to keep and a
+            next step for your agent. If we can’t confirm a problem, we’ll
+            explain what to check. Reply with a new revision to ask for a
+            comparison.
+          </p>
+        </li>
+      </ol>
+    </section>
+    <section class="dark" id="request">
+      <div class="frame split request">
+        <div>
+          <div class="mono tag">Human review</div>
+          <h2>
+            {open
+              ? "Request a review"
+              : preview
+                ? "Try a draft"
+                : "Requests are closed"}
+          </h2>
+          {preview && (
+            <p class="note">
+              Preview only. Try the steps with a fictional example. Nothing is
+              sent or saved by IRL Labs.
+            </p>
+          )}
+          {open && (
+            <p>
+              Sending a request starts a conversation. We’ll confirm
+              availability before we begin.
+            </p>
+          )}
+          {mode !== "closed" && (
+            <p>
+              Use only a public repository you’re authorized to share. Leave out
+              passwords, access tokens, private code and customer details.
+            </p>
+          )}
+          <p>
+            {open &&
+              "We remove pilot correspondence and notes from our working mailbox and files within 30 days of the last exchange. "}
+            <a href="/privacy/#assessments">How we handle review information</a>
+          </p>
+        </div>
+        {mode === "closed" ? (
+          <div>
+            <h3>Explore a review on your own</h3>
+            <p>
+              You can still read the{" "}
+              <a href="/assessment/sample/">sample report</a> or{" "}
+              <a href="/framework/#install">try the framework</a> with your own
+              agent. We aren’t collecting pilot requests right now.
+            </p>
+          </div>
+        ) : (
+          <AssessmentRequest preview={preview} />
+        )}
+      </div>
+    </section>
+    <section class="frame split other">
+      <h2>
+        A different <em>question?</em>
+      </h2>
+      <div>
+        <p>
+          Private project, AI reliability, team practices or a security and
+          privacy review? Let’s agree on access and scope together. Please
+          describe the decision you face without sharing private material.
+        </p>
+        <a class="textLink" href="/#contact">
+          Discuss a project <ArrowRight class="icon" aria-hidden="true" />
+        </a>
+      </div>
+    </section>
+  </main>
+</Layout>
+<style>
+  .split {
+    display: grid;
+    grid-template-columns: 43% 50%;
+    justify-content: space-between;
+    padding-block: clamp(44px, 5.5vw, 98px);
+    font-size: clamp(17px, 1.35vw, 22px);
+  }
+  .split > * {
+    min-width: 0;
+  }
+  .hero,
+  .example,
+  .other {
+    align-items: center;
+  }
+  .hero {
+    grid-template-columns: 55% 40%;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 760;
+    letter-spacing: -0.055em;
+    line-height: 1.01;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: clamp(57px, 7.5vw, 127px);
+    font-stretch: 87%;
+    margin-top: 22px;
+  }
+  h1 em {
+    display: block;
+    font-size: 1.1em;
+  }
+  .pitch p:first-child {
+    font: 410 clamp(25px, 2.32vw, 40px)/1.14 var(--serif);
+  }
+  h2 {
+    font-size: clamp(40px, 4.25vw, 74px);
+  }
+  .tag + h2 {
+    margin-top: 20px;
+  }
+  h3 {
+    font-size: clamp(24px, 2.1vw, 35px);
+    letter-spacing: -0.035em;
+  }
+  .request h2 {
+    color: var(--yellow);
+  }
+  p + p,
+  h2 + p,
+  h3 + p {
+    margin-top: 16px;
+  }
+  .textLink,
+  .button {
+    margin-top: 24px;
+  }
+  li {
+    border-top: 1.5px solid;
+    padding-top: 20px;
+  }
+  li + li {
+    margin-top: 27px;
+  }
+  .request p a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .request p {
+    max-width: 34em;
+  }
+  .note {
+    color: var(--yellow);
+  }
+  .example {
+    padding-block: clamp(32px, 4vw, 70px);
+  }
+  @media (max-width: 760px) {
+    .split {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 30px;
+    }
+    h1 {
+      font-size: clamp(45px, 13.5vw, 77px);
+    }
+    .mast .lablink {
+      font-size: 14px;
+    }
+  }
+</style>

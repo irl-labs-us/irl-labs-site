@@ -1,0 +1,264 @@
+---
+import { ArrowRight } from "@lucide/astro";
+import ContactForm from "./ContactForm.astro";
+import { email } from "../content";
+interface Props {
+  preview: boolean;
+}
+const { preview } = Astro.props;
+---
+
+<div>
+  <noscript>
+    To prepare a request here, enable JavaScript.
+    {!preview && (
+      <a href={`mailto:${email}`}>
+        Or email {email} about a public repository.
+      </a>
+    )}
+  </noscript>
+  <form id="scope" hidden autocomplete="off" method="post">
+    <h3 tabindex="-1">1. Describe one task</h3>
+    <label>
+      Public GitHub repository
+      <input
+        type="url"
+        id="repository"
+        required
+        maxlength="180"
+        aria-describedby="repo-hint"
+        inputmode="url"
+        autocapitalize="none"
+        spellcheck="false"
+        placeholder="https://github.com/owner/repository"
+      />
+    </label>
+    <p class="hint" id="repo-hint">
+      Use the repository’s main page. Leave out branch names, file paths and
+      access tokens.
+    </p>
+    <div class="fields">
+      <label>
+        Product stage
+        <select id="stage" required>
+          <option value="">Choose a stage</option>
+          <option>Prototype</option>
+          <option>Beta</option>
+          <option>Live</option>
+        </select>
+      </label>
+      <label>
+        Review focus
+        <select id="focus" required>
+          <option value="">Choose a focus</option>
+          <option>Design and usability</option>
+          <option>Technical reliability</option>
+        </select>
+      </label>
+    </div>
+    <label>
+      Who is using this feature?
+      <input
+        id="person"
+        required
+        maxlength="120"
+        placeholder="A researcher comparing locations"
+      />
+    </label>
+    <label>
+      What should they be able to do?
+      <textarea
+        id="task"
+        required
+        maxlength="2000"
+        rows="4"
+        placeholder="Save three locations and know whether the list was saved."
+      ></textarea>
+    </label>
+    <label class="permission">
+      <input type="checkbox" id="authorized" required />
+      <span>
+        I’m authorized to request a read-only review of this public repository
+        for this task.
+      </span>
+    </label>
+    <button type="submit" class="button primary">
+      Review my request <ArrowRight class="icon" aria-hidden="true" />
+    </button>
+  </form>
+  <div id="confirmation" hidden>
+    <ContactForm assessment preview={preview}>
+      <Fragment slot="summary">
+        <h3 tabindex="-1">2. Check your request</h3>
+        <p>
+          These details and your editable task make up the message.{" "}
+          {preview
+            ? "You can copy this draft. Sending is disabled."
+            : "Check your reply address before sending."}
+        </p>
+        <div class="summary" data-summary></div>
+        <button type="button" class="textLink" id="edit">
+          Edit review details
+        </button>
+      </Fragment>
+      <div slot="actions" class="copy-row">
+        <button type="button" hidden id="copy-draft" class="textLink">
+          Copy request
+        </button>
+        <span role="status" id="draft-status"></span>
+      </div>
+    </ContactForm>
+  </div>
+  {!preview && (
+    <p class="fallback">
+      If the form is unavailable, email the same request to{" "}
+      <a href={`mailto:${email}`}>{email}</a>.
+    </p>
+  )}
+</div>
+<script>
+  import { limits } from "../../worker/src/schema";
+  const scope = document.querySelector<HTMLFormElement>("#scope");
+  if (scope) {
+    const repository = scope.querySelector<HTMLInputElement>("#repository")!;
+    const stage = scope.querySelector<HTMLSelectElement>("#stage")!;
+    const focus = scope.querySelector<HTMLSelectElement>("#focus")!;
+    const person = scope.querySelector<HTMLInputElement>("#person")!;
+    const task = scope.querySelector<HTMLTextAreaElement>("#task")!;
+    const confirmation = document.querySelector<HTMLElement>("#confirmation")!;
+    const summary = confirmation.querySelector<HTMLElement>("[data-summary]")!;
+    const message =
+      confirmation.querySelector<HTMLTextAreaElement>("textarea")!;
+    const copy = confirmation.querySelector<HTMLButtonElement>("#copy-draft")!;
+    const copied = confirmation.querySelector<HTMLElement>("#draft-status")!;
+    const edit = confirmation.querySelector<HTMLButtonElement>("#edit")!;
+
+    // Only accept a root URL. Reviewers check visibility and authority independently.
+    const root =
+      /^https:\/\/github\.com\/([a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?)\/([a-z0-9_.-]{1,100})\/?$/i;
+    scope.hidden = false;
+    for (const field of [repository, person, task]) {
+      field.oninput = () => field.setCustomValidity("");
+    }
+    scope.onsubmit = (event) => {
+      event.preventDefault();
+      const match = root.exec(repository.value.trim());
+      if (!match || /^\.{1,2}$/.test(match[2]) || match[1].includes("--")) {
+        repository.setCustomValidity(
+          "Enter the public repository root, like https://github.com/owner/repo.",
+        );
+      }
+      for (const field of [person, task]) {
+        if (!field.value.trim())
+          field.setCustomValidity("Please fill in this field.");
+      }
+      if (!scope.reportValidity() || !match) return;
+      const prefix = [
+        "Launch readiness review",
+        `https://github.com/${match[1]}/${match[2]}`,
+        `${stage.value} · ${focus.value}`,
+        `Intended user · ${person.value.trim()}`,
+        "I confirm I can authorize read-only review of this public repository for the task below.",
+        "Task and expected result",
+        "",
+      ].join("\n");
+      summary.textContent = prefix;
+      message.maxLength = Math.min(
+        task.maxLength,
+        limits.message - prefix.length,
+      );
+      message.value = task.value.trim();
+      copied.textContent = "";
+      scope.hidden = true;
+      confirmation.hidden = false;
+      confirmation.querySelector("h3")!.focus();
+    };
+    edit.onclick = () => {
+      task.value = message.value;
+      confirmation.hidden = true;
+      scope.hidden = false;
+      scope.querySelector("h3")!.focus();
+    };
+    message.oninput = () => {
+      copied.textContent = "";
+    };
+    if (navigator.clipboard) {
+      copy.hidden = false;
+      copy.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(
+            (summary.textContent ?? "") + message.value,
+          );
+          copied.textContent = "Request copied";
+        } catch {
+          copied.textContent =
+            "Select your details and task to copy them manually.";
+        }
+      };
+    }
+  }
+</script>
+<style>
+  h3 {
+    font-weight: 700;
+    font-size: clamp(26px, 2.6vw, 40px);
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+  }
+  #scope:not([hidden]) {
+    display: grid;
+    gap: 23px;
+    min-width: 0;
+  }
+  .fields {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+  }
+  #scope input::placeholder,
+  #scope textarea::placeholder {
+    color: #b8b9ae;
+  }
+  .hint,
+  .fallback,
+  .copy-row {
+    font-size: 15px;
+  }
+  .hint {
+    margin-top: -14px;
+    color: var(--color-fog);
+  }
+  .permission,
+  .copy-row {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+  }
+  .permission input {
+    display: inline;
+    width: 20px;
+    height: 20px;
+    flex: none;
+    accent-color: var(--yellow);
+    align-self: flex-start;
+  }
+  .permission {
+    cursor: pointer;
+    font-size: 16px;
+  }
+  .summary {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    padding-left: 16px;
+    border-left: 3px solid var(--yellow);
+  }
+  .textLink,
+  a {
+    color: var(--yellow);
+  }
+  .fallback {
+    margin-top: 22px;
+  }
+  a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

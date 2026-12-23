@@ -434,6 +434,12 @@ figcaption p {
   margin-top: 24px;
   gap: 0.45em;
 }
+.body .button.primary {
+  color: var(--ink);
+}
+.body .button.primary:hover {
+  background: var(--paper);
+}
 .services,
 .letter {
   display: grid;

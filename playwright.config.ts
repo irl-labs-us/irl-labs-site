@@ -6,5 +6,6 @@ export default defineConfig({
   webServer: {
     command: "npm run preview:assets",
     url: "http://127.0.0.1:4381",
+    env: { ASSESSMENT_PILOT: process.env.ASSESSMENT_PILOT ?? "open" },
   },
 });

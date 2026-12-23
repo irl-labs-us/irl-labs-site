@@ -37,7 +37,7 @@ Edit the studio introduction, founder story, method, services, products and link
 
 To add a project, update `featured`, the band colors in `src/pages/index.astro` and the screenshot and alt text in `src/components/AppSnapshot.astro`. Preserve anchor IDs and review the consulting links. Add new static pages to `public/sitemap.xml`.
 
-Replace approved originals in `src/assets`. Keep aspect ratios, check full-size images in `src/components/Viewer.astro` and inspect new preview widths. Archivo and Newsreader are served locally with their licenses. Shared theme tokens live in `src/style.css` and homepage styles live in `src/journal.css`. Review public/social.png when the headline changes. Shared inquiry categories and limits live in worker/src/schema.ts. Keep the public email in content, privacy page, tests and Worker sender consistent.
+Replace approved originals in `src/assets`. Keep aspect ratios, check full-size images in `src/components/Viewer.astro` and inspect new preview widths. Archivo and Newsreader are served locally with their licenses. Shared theme tokens live in `src/style.css` and homepage styles live in `src/journal.css`. When headlines or branding change, update scripts/social.mjs and run `node scripts/social.mjs` with Playwright Chromium installed. Check the four cards, update the image version and alt text in Layout.astro, and keep social.png as a copy of the studio card for older links. Shared inquiry categories and limits live in worker/src/schema.ts. Keep the public email in content, privacy page, tests and Worker sender consistent.
 
 ## Framework resources
 

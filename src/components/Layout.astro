@@ -7,7 +7,15 @@ interface Props {
 }
 const { title, description = company.intro } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
-const image = new URL("/social.png", Astro.site);
+const cards: Record<string, [string, string]> = {
+  "/assessment/": ["assessment", "Launch readiness pilot — What should I fix first?"],
+  "/assessment/sample/": ["sample", "Shortlist sample report — A failed save looks successful"],
+  "/framework/": ["framework", "Open source — Agentic Organization Framework"],
+};
+const [card, alt] = cards[url.pathname.replace(/\/?$/, "/")] ?? [
+  "studio", "Complex problems. Thoughtful technology.",
+];
+const image = new URL(`/social-${card}-v1.png`, Astro.site);
 const schema = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -37,6 +45,12 @@ const schema = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={image} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={alt} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={alt} />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
